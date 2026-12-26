@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 2 · ليه Odoo · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">Odoo Consultant V20 · 2 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+  </header>
+  <main id="main">
+<!-- ============ 1 · العنوان ============ -->
+<section class="slide" data-slide="1">
+  <p class="kicker n">Part 1 · ACC · الحسابات</p>
+  <h2>ليه Odoo؟ وإزاي تذاكر الكورس</h2>
+  <p class="en">why odoo, and how to study</p>
+  <p class="lede">شركة النور وقفت قدام سؤال واحد قبل أي إعداد: تشتري SAP ولا Oracle ولا Odoo؟ الفيديو ده بيجاوب على السؤال ده، وقبلها بيقولك إزاي تذاكر الكورس نفسه.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 214" role="img" aria-label="سؤال الاختيار: SAP، Oracle، Odoo">
+      <g class="a" style="animation-name:pop;animation-delay:.1s">
+        <rect x="140" y="8" width="120" height="36" rx="9" fill="#14161a"/>
+        <text class="lbl-ar t-mid" x="200" y="31" style="fill:#fff">أنهي نظام؟</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box-soft" x="278" y="66" width="104" height="40" rx="8"/>
+        <text class="mono t-mid" x="330" y="86" style="font-size:12px;fill:#6c7480">SAP</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.42s">
+        <rect class="box-soft" x="148" y="66" width="104" height="40" rx="8"/>
+        <text class="mono t-mid" x="200" y="86" style="font-size:12px;fill:#6c7480">Oracle</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.54s">
+        <rect x="18" y="66" width="104" height="40" rx="8" fill="#eef6f5" stroke="#0f766e" stroke-width="1.8"/>
+        <text class="mono t-mid" x="70" y="86" style="font-size:12px;fill:#0b5f59;font-weight:700">Odoo</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.7s">
+        <path class="link" d="M200 44 V56 H330 V64"/>
+        <path class="link" d="M200 56 V64"/>
+        <path class="link" d="M200 56 H70 V64"/>
+        <text class="lbl-sm t-mid" x="200" y="136">التلاتة ERP، والفرق في السعر والحجم والمرونة</text>
+        <text class="lbl-sm t-mid" x="200" y="162" style="fill:#0f766e">وشركة النور شركة صغيرة ومتوسطة، فالسؤال مش «الأقوى»</text>
+        <text class="mono-s t-mid" x="200" y="190">fit &gt; power</text>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقارن بصراحة: SAP و Oracle و Dynamics و NetSuite، وفيهم Odoo.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>السؤال مش «أنهي نظام أشهر»، السؤال «أنهي نظام يناسب حجم شركة النور وميزانيتها».</span></div>
+</section>
+
+<!-- ============ 2 · إزاي تذاكر ============ -->
+<section class="slide" data-slide="2">
+  <p class="kicker">أول هدف في السيشن</p>
+  <h2>قبل المحاسبة: إزاي تذاكر</h2>
+  <p class="en">how to study this course</p>
+  <p class="lede">الفيديو بيبدأ بحاجة مش تقنية: متغيبش، ومتتأخرش. الكورس لايف، والتأخير نص ساعة معناه إنك تدخل في نص مشروع ومش فاهم هو بيحكي عن إيه.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="التزام: حضور، تفاعل، ومشاهدة مسجلة">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box" x="20" y="10" width="360" height="38" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="29">متحضرش متأخر: السيشن لايف وفيها كيس ستادي</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.32s">
+        <rect class="box" x="20" y="56" width="360" height="38" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="75">حضر عشان تتفاعل، مش بس تسمع</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.49s">
+        <rect x="20" y="102" width="360" height="38" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="121">وكل السيشنات متسجلة ومتاحة على المنصة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.7s">
+        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#0f766e">التسجيل مش بديل عن الحضور: اللي فات تراجعه، واللي جاي تحضره</text>
+      </g>
+    </svg>
+    <figcaption>دي نصيحة تنظيمية من الفيديو نفسه، مش إضافة من برة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي محاضرة في كلية: لو دخلت بعد نص ساعة، هتقعد تكتب ورا زميلك بدل ما تفهم.</span></div>
+</section>
+
+<!-- ============ 3 · التحديات ============ -->
+<section class="slide" data-slide="3">
+  <p class="kicker">العوائق</p>
+  <h2>أربع حاجات هتقفلك، ورد الفيديو عليها</h2>
+  <p class="en">the four obstacles</p>
+  <p class="lede">الفيديو بيسمّي العوائق اللي بتوقف الناس، وبيجاوب على كل واحد فيها. مش كلام تحفيزي، رد عملي.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 268" role="img" aria-label="أربع عقبات: اللغة، التخصص، الوقت، الخوف من المحاسبة">
+      <g class="a" style="animation-name:rise;animation-delay:.12s">
+        <rect class="box" x="16" y="8" width="368" height="56" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="28">اللغة: النظام كله إنجليزي</text>
+        <text class="lbl-sm t-mid" x="200" y="50" style="fill:#0f766e">الرد: اتعلم إنجليزي مع الكورس، والـAI بيسهّل الترجمة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box" x="16" y="72" width="368" height="56" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="92">التخصص: أول مرة تتعامل مع ERP</text>
+        <text class="lbl-sm t-mid" x="200" y="114" style="fill:#0f766e">الرد: مفيش تخصص مطلوب قبل البداية، الكورس بيمشي بالتدريج</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.44s">
+        <rect class="box" x="16" y="136" width="368" height="56" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="156">الوقت: بتخلص شغل 7</text>
+        <text class="lbl-sm t-mid" x="200" y="178" style="fill:#0f766e">الرد: حاول تخرج 6:30، ولو ده صعب اتعامل معاه كقرار</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.6s">
+        <rect class="box" x="16" y="200" width="368" height="56" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="220">الخوف من المحاسبة</text>
+        <text class="lbl-sm t-mid" x="200" y="242" style="fill:#0f766e">الرد: مش مطلوب تحفظ مدين ودائن، Odoo بيترجم الحركة</text>
+      </g>
+    </svg>
+    <figcaption>لاحظ إن الرد على التلاتة الأولى تنظيمي، والرابع هو اللي بيبدأ منه المحتوى التقني.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي اللي عايز يروح الجيم بعد الشغل: المشكلة مش التمرين، المشكلة إنه يوصل قبل ما الجيم يقفل.</span></div>
+</section>
+<!-- ============ 4 · المحاسبة ============ -->
+<section class="slide" data-slide="4">
+  <p class="kicker">المنظور</p>
+  <h2>المحاسبة حركة بيزنس، مش قيد</h2>
+  <p class="en">accounting as business, not entries</p>
+  <p class="lede">الفيديو بيقول صريح: مش هجي أقولك احفظ أنواع الحسابات، ولا احفظ مدين ودائن. اللي مطلوب إنك تبص للمعاملة من ناحية البيزنس، وOdoo يترجمها.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="من الحركة البيزنسية للقيد: بضاعة دخلت، فلوس خرجت">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box" x="212" y="14" width="172" height="60" rx="9"/>
+        <text class="lbl-ar t-mid" x="298" y="36">شركة النور اشترت بضاعة</text>
+        <text class="lbl-sm t-mid" x="298" y="58">ودفعت جزء كاش والباقي آجل</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.4s">
+        <rect x="96" y="14" width="96" height="60" rx="9" fill="#14161a"/>
+        <text class="t-mid" x="144" y="38" style="fill:#fff;font-size:12px;font-weight:700">Odoo</text>
+        <text class="t-mid" x="144" y="56" style="fill:#c9ccd2;font-size:10px">يترجم</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.62s">
+        <rect x="12" y="14" width="64" height="60" rx="9" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.5"/>
+        <text class="lbl-sm t-mid" x="44" y="38">قيد</text>
+        <text class="lbl-sm t-mid" x="44" y="58">تلقائي</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.8s">
+        <path class="link" d="M212 44 H194"/>
+        <path class="link" d="M96 44 H78"/>
+        <text class="lbl-sm t-mid" x="200" y="106" style="fill:#0f766e">انت بتفكر: البضاعة فين، والفلوس فين، ومين ليه عند مين</text>
+        <text class="lbl-sm t-mid" x="200" y="132">والنظام بيكتب القيد صح لوحده</text>
+        <text class="mono-s t-mid" x="200" y="160">business view → journal entry</text>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقول كمان: ناس كتير محاسبة عمرها ما اشتغلت في مصنع، والنظام بيسهّل عليها التكاليف.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي ما تحكي حدوتة: البضاعة دخلت، الفلوس خرجت، واحد ليه عندنا. القيد مجرد طريقة كتابة الحدوتة دي.</span></div>
+  <details class="gloss">
+    <summary>المصطلحات</summary>
+    <dl>
+      <dt>Journal Entry</dt><dd>القيد: تسجيل الحركة المالية في النظام.</dd>
+      <dt>Debit / Credit</dt><dd>مدين ودائن: طرفي أي قيد. الفيديو بيقول مش مطلوب تحفظهم قبل ما تبدأ.</dd>
+    </dl>
+  </details>
+</section>
+
+<!-- ============ 5 · ERP ============ -->
+<section class="slide" data-slide="5">
+  <p class="kicker">التعريف</p>
+  <h2>يعني إيه ERP؟</h2>
+  <p class="en">enterprise resource planning</p>
+  <p class="lede">Odoo مش نظام محاسبة، ومش CRM، ومش موقع. هو ERP: بيربط كل موارد الشركة في مكان واحد، سواء مواد أو بشر.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 230" role="img" aria-label="ERP بيلم: مخازن، مبيعات، مشتريات، محاسبة، موظفين في مكان واحد">
+      <g class="a" style="animation-name:pop;animation-delay:.1s">
+        <rect x="120" y="88" width="160" height="52" rx="10" fill="#14161a"/>
+        <text class="mono t-mid" x="200" y="110" style="fill:#fff;font-size:12px;font-weight:700">ERP</text>
+        <text class="t-mid" x="200" y="128" style="fill:#c9ccd2;font-size:10px">مكان واحد</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box" x="288" y="14" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="336" y="34">المخازن</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.4s">
+        <rect class="box" x="152" y="14" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="200" y="34">المبيعات</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.5s">
+        <rect class="box" x="16" y="14" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="64" y="34">المشتريات</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.62s">
+        <rect class="box" x="288" y="174" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="336" y="194">المحاسبة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.72s">
+        <rect class="box" x="152" y="174" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="200" y="194">الموظفين</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.82s">
+        <rect class="box" x="16" y="174" width="96" height="40" rx="8"/>
+        <text class="lbl-sm t-mid" x="64" y="194">التصنيع</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:1s">
+        <path class="link" d="M336 54 V86 H200"/>
+        <path class="link" d="M200 54 V86"/>
+        <path class="link" d="M64 54 V86 H200"/>
+        <path class="link" d="M336 174 V142 H200"/>
+        <path class="link" d="M200 174 V142"/>
+        <path class="link" d="M64 174 V142 H200"/>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقول: ميزة الـERP إنه بيلم الموارد كلها في مكان واحد.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي دفتر واحد للشركة بدل خمس دفاتر في خمس أوض: الرقم اللي في المحاسبة هو نفسه اللي في المخزن.</span></div>
+</section>
+
+<!-- ============ 6 · Open Source ============ -->
+<section class="slide" data-slide="6">
+  <p class="kicker">الفرق الكبير</p>
+  <h2>يعني إيه Open Source؟</h2>
+  <p class="en">open source and its danger</p>
+  <p class="lede">الفيديو بيشرحها بمثال الموبايل: في SaaS انت بتستخدم الجهاز زي ما هو، في open-source تقدر تفك وتظبط وتغيّر.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 210" role="img" aria-label="مقارنة SaaS و Open Source">
+      <text class="lbl-sm t-mid" x="294" y="14" style="fill:#6c7480;font-weight:700">SaaS</text>
+      <text class="lbl-sm t-mid" x="106" y="14" style="fill:#0f766e;font-weight:700">Open Source</text>
+      <g class="a" style="animation-name:fade;animation-delay:.2s">
+        <rect x="212" y="26" width="164" height="80" rx="10" fill="#f7f6f3" stroke="#e3e4e8" stroke-width="1.3"/>
+        <rect x="270" y="44" width="48" height="44" rx="6" fill="#fff" stroke="#c9ccd2" stroke-width="1.4"/>
+        <circle cx="330" cy="56" r="4" fill="#d5d7db"/>
+        <circle cx="330" cy="74" r="4" fill="#d5d7db"/>
+        <text class="lbl-sm t-mid" x="294" y="100">زي ما هو</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect x="24" y="26" width="164" height="80" rx="10" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.6"/>
+        <rect x="70" y="44" width="48" height="44" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+        <circle cx="126" cy="74" r="4" fill="#0f766e"/>
+        <circle cx="126" cy="56" r="4" fill="#0f766e"/>
+        <text class="lbl-sm t-mid" x="106" y="100">تفك وتظبط</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.7s">
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#b3261e">ومع المرونة دي بييجي الخطر: من غير Governance بتتحول لكوارث</text>
+        <text class="lbl-sm t-mid" x="200" y="158">عشان كده الكورس بيركّز على إنك تفهم البيزنس الأول</text>
+        <text class="mono-s t-mid" x="200" y="184">flexibility needs governance</text>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقول إن open-source لوحده مش ميزة: لازم فهم للشغل وحكم على التعديلات.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي موبايل تقدر تفك أزراره وتركّبها في مكان تاني: حرية، بس لو مش عارف بتعمل إيه هتبوّظه.</span></div>
+</section>
+
+<!-- ============ 7 · السعر ============ -->
+<section class="slide" data-slide="7">
+  <p class="kicker">الفلوس</p>
+  <h2>«أودو بتاعة الناس»: سعر لكل مستخدم</h2>
+  <p class="en">pricing per user</p>
+  <p class="lede">الفيديو بيشرح الموديل: Odoo بيحاسبك على عدد المستخدمين في السنة، مش على الموديولز. نفس السعر سواء نشاطك خدمي أو تجاري أو صناعي.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 206" role="img" aria-label="موديل السعر: لكل مستخدم في السنة، وليس لكل موديول">
+      <g class="a" style="animation-name:rise;animation-delay:.15s">
+        <rect class="box" x="20" y="10" width="360" height="38" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="29">بيتحسب على عدد الـUsers في السنة</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.3s">
+        <rect class="box" x="20" y="56" width="360" height="38" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="75">مش على عدد الموديولز اللي هتفتحها</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.45s">
+        <rect x="20" y="102" width="360" height="38" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="121">نفس المعاملة لنشاط خدمي أو تجاري أو صناعي</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.65s">
+        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#a85a06">أرقام الفيديو وقت التسجيل: حوالي 150 دولار/سنة لمصر و260 للسعودية</text>
+        <text class="lbl-sm t-mid" x="200" y="188">الأرقام بتتغير، فخدها كفكرة عن الموديل مش كسعر نهائي</text>
+      </g>
+    </svg>
+    <figcaption>عشان كده الفيديو بيسميه «أودو بتاعة الناس»: أرخص من SAP و Oracle للشركات الصغيرة.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي اشتراك مواصلات لكل فرد في البيت، مش لكل مشوار: بتدفع على عدد الناس اللي بتركب، مش على عدد الطرق.</span></div>
+</section>
+<!-- ============ 8 · ليه انتشر ============ -->
+<section class="slide" data-slide="8">
+  <p class="kicker">ليه Odoo بيكبر</p>
+  <h2>مش بس السعر: اللعبة كلها تسويق ومجتمع</h2>
+  <p class="en">why the market keeps growing</p>
+  <p class="lede">الفيديو بيقول إن Odoo بيعمل حاجة ذكية: خلاها open-source وناس كتير تعمل التسويق بدله، والمجتمع بيكبر لوحده.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="دورة: open-source ثم مجتمع ثم كورسات ومحتوى ثم عملاء جدد">
+      <g class="a" style="animation-name:pop;animation-delay:.12s">
+        <rect x="270" y="16" width="116" height="46" rx="9" fill="#14161a"/>
+        <text class="t-mid" x="328" y="34" style="fill:#fff;font-size:11px;font-weight:700">Open Source</text>
+        <text class="t-mid" x="328" y="50" style="fill:#c9ccd2;font-size:10px">مرونة</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.3s">
+        <rect class="box" x="142" y="16" width="116" height="46" rx="9"/>
+        <text class="lbl-ar t-mid" x="200" y="34">مجتمع</text>
+        <text class="lbl-sm t-mid" x="200" y="50">كورسات ويوتيوب</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.48s">
+        <rect class="box" x="14" y="16" width="116" height="46" rx="9"/>
+        <text class="lbl-ar t-mid" x="72" y="34">عملاء جداد</text>
+        <text class="lbl-sm t-mid" x="72" y="50">بيدخلوا النظام</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.65s">
+        <path class="link-teal" d="M270 39 H258"/>
+        <path class="link-teal" d="M142 39 H130"/>
+        <path class="link-teal" d="M72 62 V92 H328 V62" stroke-dasharray="4 4"/>
+        <text class="lbl-sm t-mid" x="200" y="120" style="fill:#0f766e">العميل بقى يقدر يتعلم وينفّذ بنفسه بدل ما يدفع لشركة</text>
+        <text class="lbl-sm t-mid" x="200" y="146">وده بالظبط اللي بيخلق شغل: ناس تفهم النظام وتنفّذه</text>
+        <text class="mono-s t-mid" x="200" y="174">community-driven growth</text>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقول إن المنافس صعب يلحق نفس الحجم من الاستثمار في التسويق.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي مطعم خلّى الزباين نفسهم يعلّموا بعض الطبخ: الأكل بيوصل لناس أكتر من غير ما يدفع إعلانات.</span></div>
+</section>
+
+<!-- ============ 9 · السوق ============ -->
+<section class="slide" data-slide="9">
+  <p class="kicker">فرصتك</p>
+  <h2>مين بيحتاجك؟ الشركات الصغيرة والمتوسطة</h2>
+  <p class="en">smbs are the market</p>
+  <p class="lede">الفيديو بيقول إن الشركات الصغيرة والمتوسطة (SMEs) هي الأغلبية في السوق، والكبيرة بتاخد SAP و Oracle. عشان كده الطلب على مين ينفّذ Odoo بيزيد.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 220" role="img" aria-label="الطلب في السوق: محاسب بيفهم Odoo، فريلانسر، بارتنر">
+      <g class="a" style="animation-name:rise;animation-delay:.12s">
+        <rect class="box" x="20" y="10" width="360" height="40" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="30">الشركات الكبيرة: SAP و Oracle و Dynamics</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect x="20" y="58" width="360" height="40" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.5"/>
+        <text class="lbl-ar t-mid" x="200" y="78">الصغيرة والمتوسطة: Odoo</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.48s">
+        <rect class="box" x="272" y="118" width="108" height="52" rx="9"/>
+        <text class="lbl-sm t-mid" x="326" y="138">محاسب</text>
+        <text class="lbl-sm t-mid" x="326" y="156">بيعمل Odoo</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.6s">
+        <rect class="box" x="146" y="118" width="108" height="52" rx="9"/>
+        <text class="lbl-sm t-mid" x="200" y="138">فريلانسر</text>
+        <text class="lbl-sm t-mid" x="200" y="156">بينفّذ</text>
+      </g>
+      <g class="a" style="animation-name:pop;animation-delay:.72s">
+        <rect class="box" x="20" y="118" width="108" height="52" rx="9"/>
+        <text class="lbl-sm t-mid" x="74" y="138">بارتنر</text>
+        <text class="lbl-sm t-mid" x="74" y="156">شركة تنفيذ</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.9s">
+        <path class="link-dash" d="M200 98 V116"/>
+        <text class="lbl-sm t-mid" x="200" y="196" style="fill:#0f766e">الفيديو بيسألك: انت شايف نفسك في أنهي واحد فيهم؟</text>
+        <text class="lbl-sm t-mid" x="200" y="216">كلهم بدايتهم واحدة: تفهم النظام وتنفّذه</text>
+      </g>
+    </svg>
+    <figcaption>الفيديو بيقول إن السوق بقى بيطلب «محاسب عنده خبرة Odoo» أو فريلانسر أو شريك تنفيذ.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>زي ما كل كومباوند صغير محتاج سباك، وكل عمارة كبيرة عندها شركة صيانة متعاقدة: الحجم هو اللي بيحدد مين بيخدمك.</span></div>
+</section>
+
+<!-- ============ 10 · الخلاصة ============ -->
+<section class="slide" data-slide="10">
+  <p class="kicker">الخلاصة</p>
+  <h2>الجزء ده في أربع نقط</h2>
+  <p class="en">what to carry forward</p>
+  <p class="lede">الفيديو 13 دقيقة، وبيعمل حاجتين: يظبّط دماغك للكورس، ويشرح ليه Odoo هو الاختيار.</p>
+
+  <figure>
+    <svg viewBox="0 0 400 222" role="img" aria-label="أربع نقاط: الالتزام، المحاسبة بمنظور البيزنس، ERP مفتوح المصدر، والسعر لكل مستخدم">
+      <g class="a" style="animation-name:rise;animation-delay:.12s">
+        <rect class="box" x="20" y="10" width="360" height="44" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="32">1 · الالتزام أول مهارة: حضور في الوقت</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.28s">
+        <rect class="box" x="20" y="62" width="360" height="44" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="84">2 · المحاسبة حركة بيزنس قبل ما تكون قيد</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.44s">
+        <rect class="box" x="20" y="114" width="360" height="44" rx="8"/>
+        <text class="lbl-ar t-mid" x="200" y="136">3 · Odoo ERP مفتوح المصدر، والمرونة عايزة Governance</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.6s">
+        <rect x="20" y="166" width="360" height="44" rx="8" fill="#eef6f5" stroke="#9dcfc8" stroke-width="1.4"/>
+        <text class="lbl-ar t-mid" x="200" y="188">4 · السعر لكل مستخدم، والسوق هو الـSMEs</text>
+      </g>
+    </svg>
+    <figcaption>من الجزء الجاي، نبدأ ندخل على قاعدة البيانات والإصدارات والاشتراكات.</figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>شركة النور اختارت Odoo. السؤال بقى: نبدأ منين في النظام نفسه؟</span></div>
+</section>
+
+<!-- ============ 11 · اختبر نفسك ============ -->
+<section class="slide" data-slide="11">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>7 أسئلة على الجزء الأول</h2>
+  <p class="en">self-check</p>
+  <p class="lede">كل سؤال ليه إجابة واحدة صح. أول ما تختار، هتعرف صح ولا غلط وليه.</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="2" data-why="الفيديو بيقول صريح: Odoo بيحاسب على عدد المستخدمين في السنة، ومش على عدد الموديولز اللي تفتحها.">
+      <p class="q-text"><span class="q-num">1</span><span>Odoo بيحاسب الشركة على إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">عدد الموديولز المفتوحة</button>
+        <button class="opt" type="button">حجم البيانات المخزنة</button>
+        <button class="opt" type="button">عدد المستخدمين في السنة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو بيقول إن ERP معناه Enterprise Resource Planning: بيربط موارد الشركة كلها، مواد وبشر، في مكان واحد، مش بس المحاسبة.">
+      <p class="q-text"><span class="q-num">2</span><span>يعني إيه ERP؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">نظام بيربط موارد الشركة كلها في مكان واحد</button>
+        <button class="opt" type="button">برنامج محاسبة بس</button>
+        <button class="opt" type="button">نظام لإدارة المواقع الإلكترونية</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيشرحها بمثال الموبايل: في open-source تقدر تفك وتظبط، وده اللي بيخلي المرونة تحتاج Governance وإلا بتحصل كوارث.">
+      <p class="q-text"><span class="q-num">3</span><span>يعني إيه Open Source في كلام الفيديو؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">إن النظام مجاني للأبد</button>
+        <button class="opt" type="button">إنك تقدر تخصص وتعدّل، وده محتاج حكم وإدارة</button>
+        <button class="opt" type="button">إن الكود مفتوح للقراءة بس</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيسميه «أودو بتاعة الناس» لأن سعره أقل من SAP و Oracle، وبيستهدف الشركات الصغيرة والمتوسطة اللي هي أغلبية السوق.">
+      <p class="q-text"><span class="q-num">4</span><span>ليه الفيديو بيسمي Odoo «بتاعة الناس»؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأنها بتشتغل على الموبايل</button>
+        <button class="opt" type="button">لأنها مجانية بالكامل</button>
+        <button class="opt" type="button">لأن سعرها أقل وبتستهدف الشركات الصغيرة والمتوسطة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الفيديو بيبدأ بإن الحضور في الوقت هو أول شرط، لأن السيشن لايف وفيها كيس ستادي، والتأخير بيخليك تدخل في نص الكلام.">
+      <p class="q-text"><span class="q-num">5</span><span>أول نصيحة في الفيديو عن المذاكرة إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">متبقاش غايب ومتتأخرش</button>
+        <button class="opt" type="button">ذاكر المحاسبة قبل الكورس</button>
+        <button class="opt" type="button">اتفرج على التسجيل بدل الحضور</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="الفيديو بيقول مش مطلوب تحفظ مدين ودائن ولا أنواع الحسابات: المطلوب تبص للحركة من ناحية البيزنس، وOdoo بيترجمها لقيد.">
+      <p class="q-text"><span class="q-num">6</span><span>رد الفيديو على «عندي مشكلة في المحاسبة» إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لازم تاخد كورس محاسبة الأول</button>
+        <button class="opt" type="button">مش مطلوب تحفظ مدين ودائن، افهم الحركة والنظام يترجمها</button>
+        <button class="opt" type="button">هتتعلم المحاسبة بعد ما تخلص الكورس</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيقول إن الشركات الكبيرة بتروح لـSAP وOracle وDynamics، والشركات الصغيرة والمتوسطة هي اللي بتاخد Odoo، وهي الأغلبية في السوق.">
+      <p class="q-text"><span class="q-num">7</span><span>مين العميل الأساسي لـOdoo حسب الفيديو؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الشركات الكبيرة متعددة الجنسيات</button>
+        <button class="opt" type="button">الجهات الحكومية</button>
+        <button class="opt" type="button">الشركات الصغيرة والمتوسطة</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 7، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: فيديو إبراهيم رمضان، «[Part 1 | ACC] ليه Odoo؟ مقارنة مع SAP و Oracle وخطة الكورس» (12:58). الملخص من النص الكامل للفيديو.</span></div>
+  <a class="back" href="index.html">← كل ملخصات البلاي ليست</a>
+</section>
+  </main>
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+</body>
+</html>
