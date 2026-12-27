@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 15 · أسئلة الطلبة · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 15 · أسئلة الطلبة · شرح مصوّر">
+<meta property="og:description" content="سيشن أسئلة من أرض الواقع: تلات طرق لتسجيل المصروف، موديول المصاريف مقابل الفاتورة المجمعة، Outstanding Payment، والأرصدة الافتتاحية ضد ترحيل المعاملات.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/15-student-qa.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/15-student-qa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">Odoo Consultant V20 · 15 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="14-financial-reporting.html">‹ فيديو 14</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 15</span><span class="sn-sep">·</span><a href="16-service-company-case.html">فيديو 16 ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n">Odoo V20 · 15 · 18:47</p>
+  <h2>سيشن أسئلة… والردود من أرض الواقع</h2>
+  <p class="en">student q&a</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الفيديو ده مش ميزة جديدة في أودو. ده ساعة كاملة أسئلة من ناس شغالة فعلًا: محاسبين في شركات، منفذين فريش، ومدير مالي عايز تقرير. اللي بيخلي السيشن مفيدة إن كل سؤال جاي من شركة حقيقية، والرد بيقول «إمتى تستخدم إيه» — مش «إيه الميزة».</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="15-student-qa.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="50" y="270" width="640" height="350" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M 790 660 L 700 555" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="694,560 718,546 716,572" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk&amp;t=5" target="_blank" rel="noopener">شوف الجزء ده (0:05)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الكورس بيقولك الميزة — والسيشن دي بتقولك تستخدمها فين.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">المصروف اليومي</p>
+  <h2>قبل الاختيار: عندك تلات طرق تسجّل بيها مصروف</h2>
+  <p class="en">vendor bill · cash · expense</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">المثال اللي ماشي في الفيديو: شركة بتصرف كل يوم من الكاش — بقالة وكشك وسوبر ماركت تحت البيت، من غير فاتورة ضريبية. المحاسب آخر اليوم معاه 12 ورقة ب 200 جنيه. قدامه تلات طرق: فاتورة مورد مجمعة، صرف مباشر من الخزنة أو البنك، أو موديول المصاريف. التلاتة بتوصل نفس القوائم — الفرق في الوقت والرقابة.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 182" role="img" aria-label="ثلاث طرق لتسجيل المصروف">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="4" width="372" height="34" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">1 · Vendor Bill — فاتورة مجمعة آخر اليوم</text>
+        <rect class="box" x="14" y="44" width="372" height="34" rx="7"/><text class="lbl-sm t-rs" x="26" y="66">2 · صرف مباشر من الخزنة أو البنك</text>
+        <rect class="box" x="14" y="84" width="372" height="34" rx="7"/><text class="lbl-sm t-rs" x="26" y="106">3 · Expense module — عهد ومرفقات وصلاحيات</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#6c7480">التلاتة بيوصلوا نفس القوائم المالية</text>
+        <text class="lbl-sm t-mid" x="200" y="172" style="fill:#0f766e">الفرق في الوقت والرقابة — مش في القيد</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الطريقة مش صح أو غلط — الطريقة اللي بتوفر وقت ورقابة على حجم شركتك هي الصح.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">ليه الفاتورة المجمعة؟</p>
+  <h2>فندور عام واحد… بدل 12 قيد صغير</h2>
+  <p class="en">general vendor</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">السبب الأول: مفيش مورد رسمي. البقالة اللي تحت مش بترفع فاتورة ضريبية، فبتعمل فندور اسمه «موردين متنوعين نقدي» أو فندور عام، وتجمع مصاريف اليوم في فاتورة واحدة وتقفلها. السبب التاني: موديول المصاريف بيطلب عهدة ومرفقات وصلاحيات — أقوى في الرقابة، بس تقيل على عملية ب 3 جنيه. ولما الشركة تكبر، الموديول يبقى أفضل «مليون مرة» بتعبير المدرب، لأنه موثّق وأكتر كونترول.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 186" role="img" aria-label="فندور عام مقابل موديول المصاريف">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="176" height="76" rx="9"/><text class="lbl-sm t-mid" x="102" y="30">Vendor Bill</text><text class="lbl-sm t-mid" x="102" y="52" style="fill:#6c7480">سريع · ورقة واحدة</text><text class="lbl-sm t-mid" x="102" y="70" style="fill:#6c7480">من غير مورد رسمي</text>
+        <rect class="box" x="210" y="6" width="176" height="76" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="298" y="30" style="fill:#0b5f59">Expense</text><text class="lbl-sm t-mid" x="298" y="52" style="fill:#0b5f59">مرفقات · عهدة</text><text class="lbl-sm t-mid" x="298" y="70" style="fill:#0b5f59">صلاحيات ورقابة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="112" style="fill:#6c7480">كل ما الشركة تكبر → الرقابة تغلب السرعة</text>
+        <text class="lbl-sm t-mid" x="200" y="142" style="fill:#0f766e">المتوسطة والكبيرة: Expense</text>
+        <text class="lbl-sm t-mid" x="200" y="168" style="fill:#6c7480">الصغيرة والكاش اليومي: فاتورة مجمعة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الفندور العام حل للفوضى اليومية الصغيرة — مش بديل عن نظام مصاريف حقيقي.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">سؤال من الشات</p>
+  <h2>Outstanding Payment: مش لازم — دبل ورك</h2>
+  <p class="en">outstanding receipts</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">السؤال: بشتغل على أودو 18، ولما بدفع لمورد من البنك بعمل Outstanding Payment وبعدين أعمله reconcile عشان تظهر على الفاتورة — صح كده؟ الرد: مالهاش لازمة، وفي أسهل منها بكتير. الخطوة دي بتبقى ضرورية في حالة الشيكات، لكن دفعة نقدية عادية ممكن تتقفل على طول. والمدرب بيقول إن الشركة اللي لقاها ماشية بالطريقة دي صعب يغيّرها لأن الكونفيجريشن اتبنى عليها — فلو انت اللي بتنفذ، ابنيه صح من الأول.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="دفع مباشر مقابل outstanding">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="110" height="34" rx="7"/><text class="lbl-sm t-mid" x="69" y="28">Invoice</text>
+        <path d="M126 23 L186 23" stroke="#0f766e" stroke-width="4" fill="none"/>
+        <polygon points="186,17 200,23 186,29" fill="#0f766e"/>
+        <rect class="box" x="202" y="6" width="184" height="34" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="294" y="28" style="fill:#0b5f59">Payment مباشر — خلص</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <rect class="box" x="14" y="62" width="110" height="34" rx="7"/><text class="lbl-sm t-mid" x="69" y="84">Invoice</text>
+        <path class="link-dash" d="M126 79 L176 79"/>
+        <rect class="box-soft" x="180" y="62" width="96" height="34" rx="7"/><text class="lbl-sm t-mid" x="228" y="84">Outstanding</text>
+        <path class="link-dash" d="M278 79 L306 79"/>
+        <rect class="box" x="310" y="62" width="76" height="34" rx="7"/><text class="lbl-sm t-mid" x="348" y="84">Reconcile</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.5s">
+        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#6c7480">الخطوة الزيادة بتتكرر كل يوم وكل شهر</text>
+        <text class="lbl-sm t-mid" x="200" y="160" style="fill:#0f766e">الشيكات: الحالة اللي تستاهل الخطوة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>كل خطوة زيادة في اليوم بتتكرر كل شهر — أبسط كونفيجريشن هو اللي بيعيش.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">سؤال من منفذ فريش</p>
+  <h2>عميل خدمي ومفيش ميزان مراجعة… تبدأ منين؟</h2>
+  <p class="en">opening balance</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">عميل خدمي معندوش ميزان مراجعة، عنده شيت فيه 150 سطر معاملات لـ3 شهور. تسجّل الـ150 سطر ولا تبدأ بأرصدة افتتاحية؟ الرد: أرصدة افتتاحية. السبب: جوّا الـ150 سطر فيه فاتورة ضربت مخزن أو سطر ناقص، وفي الآخر الميزان مش هيظبط، ومش هتعرف تطلع تقرير ولا تعمل ترينينج. الأرصدة الافتتاحية معناها جرد أصول والتزامات في أول السنة — مفيش فواتير بيع وشراء.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 186" role="img" aria-label="أرصدة افتتاحية مقابل ترحيل المعاملات">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="4" width="372" height="32" rx="7"/><text class="lbl-sm t-rs" x="26" y="25">شيت فيه 150 سطر لـ3 شهور · من غير ميزان مراجعة</text>
+        <rect class="box" x="14" y="42" width="372" height="32" rx="7"/><text class="lbl-sm t-rs" x="26" y="63">150 سطر = فاتورة ضربت مخزن + ميزان مش مظبوط</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <path class="link-dash" d="M200 78 L200 94"/>
+        <rect class="box" x="14" y="96" width="372" height="32" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="117" style="fill:#0b5f59">أرصدة افتتاحية بعد جرد الأصول والالتزامات</text>
+        <text class="lbl-sm t-mid" x="200" y="152" style="fill:#6c7480">مفيش فواتير بيع وشراء في الافتتاحي</text>
+        <text class="lbl-sm t-mid" x="200" y="176" style="fill:#0f766e">النظام يبدأ نظيف والتقارير تطلع مظبوطة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الداتا القديمة اللي محدش فاهمها مش «تاريخ» — دي شكوك هتشتغل عليها شهور.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">لو العميل متمسك بالتاريخي</p>
+  <h2>داتا مايجريشن… أو شركة تانية للتاريخ</h2>
+  <p class="en">data migration · multi-company</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الداتا مايجريشن موجود وبيكلّف: المدرب بيحسب بمتوسط 100 سطر أو 10,000 فاتورة، فالسعر بيرتفع بسرعة. وفي سيناريو تاني أذكى: تعمل شركة وهمية (multi-company) تحط فيها الهيستوري كله، والشركة الرئيسية تبدأ بأرصدة افتتاحية نظيفة. كده العميل بيحتفظ بتاريخه، والحسابات الجديدة بتفضل مقروءة.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 178" role="img" aria-label="شركتين: تاريخي ورئيسية">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="176" height="70" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="102" y="30" style="fill:#0b5f59">الشركة الرئيسية</text><text class="lbl-sm t-mid" x="102" y="54" style="fill:#0b5f59">أرصدة افتتاحية</text>
+        <rect class="box" x="210" y="6" width="176" height="70" rx="9"/><text class="lbl-sm t-mid" x="298" y="30">شركة الهيستوري</text><text class="lbl-sm t-mid" x="298" y="54" style="fill:#6c7480">كل الداتا القديمة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="106" style="fill:#6c7480">Multi-company: الاتنين تحت نفس الاشتراك</text>
+        <text class="lbl-sm t-mid" x="200" y="134" style="fill:#0f766e">التاريخ محفوظ · والحساب الجديد مقروء</text>
+        <text class="lbl-sm t-mid" x="200" y="162" style="fill:#6c7480">أرخص وأسرع من ترحيل كل سطر</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>اختار أقل داتا تدخلها النظام — كل سطر قديم بيدخل، بيدخل معاه غلطه.</span></div>
+</section>
+<section class="slide" data-slide="7">
+  <p class="kicker">أدوات</p>
+  <h2>كلود بيعمل الاستيراد… والمجاني موجود كمان</h2>
+  <p class="en">claude · mcp</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=lUG6dRrPmtk" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">أول سؤال في السيشن: إحنا معندناش كلود المدفوع، ينفع نعمل نفس الشغل؟ الرد: ينفع. المدرب بنى دليل حسابات بمصروفات وتقسيمات من شيت Excel بكلود، وبيقول إن كلود بيعمل داتا كلينينج وينضف شغل مكان ناس ضعيفة في الإكسل. المحاضرة الجاية هتوضح مسار مجاني وربط بـMCP. وكمان بيقول: الشغل اليدوي مش عيب — الطريقة اليدوية هي الأصل.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="من الشيت للدليل">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="14" width="110" height="40" rx="7"/><text class="lbl-sm t-mid" x="65" y="39">شيت Excel</text>
+        <path d="M122 34 L166 34" stroke="#0f766e" stroke-width="4" fill="none"/><polygon points="166,28 180,34 166,40" fill="#0f766e"/>
+        <rect class="box" x="182" y="14" width="96" height="40" rx="7"/><text class="lbl-sm t-mid" x="230" y="39">كلود</text>
+        <path d="M280 34 L316 34" stroke="#0f766e" stroke-width="4" fill="none"/><polygon points="316,28 330,34 316,40" fill="#0f766e"/>
+        <rect class="box" x="332" y="14" width="58" height="40" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="361" y="39" style="fill:#0b5f59">دليل</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="92" style="fill:#6c7480">كلود بيعمل داتا كلينينج وتقسيم حسابات</text>
+        <text class="lbl-sm t-mid" x="200" y="120" style="fill:#0f766e">المحاضرة الجاية: مسار مجاني + MCP</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#6c7480">والشغل اليدوي هو الأصل — مش خطة ب</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الأداة بتسرّع التنفيذ — بس اللي يعرف يعملها بإيده هو اللي يعرف يصلّحها.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>خمسة أسئلة على السيشن</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="0" data-why="فندور عام أو «موردين متنوعين نقدي» وتجمّع مصاريف اليوم في فاتورة واحدة — لأن مفيش مورد رسمي ومفيش فاتورة ضريبية.">
+      <p class="q-text"><span class="q-num">n</span><span>عميلك بيشتري من بقالة تحت كل يوم، من غير فواتير ضريبية. أسلم طريقة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">فاتورة مورد مجمعة على فندور عام آخر اليوم</button>
+        <button class="opt" type="button">فاتورة منفصلة لكل ورقة</button>
+        <button class="opt" type="button">قيد يومية لكل عملية</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="لما تحتاج عهد ومرفقات وصلاحيات ورقابة — شركة متوسطة أو كبيرة؛ ساعتها الموديول موثّق وأكتر كونترول.">
+      <p class="q-text"><span class="q-num">n</span><span>إمتى موديول المصاريف يبقى أفضل من الفاتورة المجمعة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لما تكون الشركة صغيرة والدفع ب 3 جنيه</button>
+        <button class="opt" type="button">لما تحتاج عهد ومرفقات وصلاحيات ورقابة</button>
+        <button class="opt" type="button">لما مفيش مورد رسمي</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الشيكات (والحالات اللي الكونفيجريشن بيطلبها). دفعة نقدية عادية تتقفل مباشرة — الخطوة الزيادة دبل ورك.">
+      <p class="q-text"><span class="q-num">n</span><span>الـOutstanding Payment بتبقى ضرورية أساسًا في إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">كل دفعة من البنك</button>
+        <button class="opt" type="button">كل فاتورة مورد</button>
+        <button class="opt" type="button">الشيكات</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="أرصدة افتتاحية بعد جرد الأصول والالتزامات، لأن الـ150 سطر جوّاها أخطاء وهتخلي الميزان مش مظبوط.">
+      <p class="q-text"><span class="q-num">n</span><span>عميل عنده 150 سطر معاملات لـ3 شهور ومفيش ميزان مراجعة. تبدأ إزاي؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">ترحّل الـ150 سطر زي ما هما</button>
+        <button class="opt" type="button">أرصدة افتتاحية بعد جرد الأصول والالتزامات</button>
+        <button class="opt" type="button">تبدأ من أول الشهر الحالي</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="شركة منفصلة (multi-company) للداتا التاريخية، والرئيسية تبدأ بأرصدة افتتاحية — التاريخ محفوظ والحساب مقروء.">
+      <p class="q-text"><span class="q-num">n</span><span>العميل متمسك بالتاريخي وبيدفع. الحل الذكي؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">ترحّل كل فاتورة قديمة</button>
+        <button class="opt" type="button">ترفض وتقنعه يسيب التاريخ</button>
+        <button class="opt" type="button">شركة منفصلة للهيستوري والرئيسية بأرصدة افتتاحية</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [Part 14 | ACC] Student Discussion — أسئلة عملية من أرض الواقع (18:47) · كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
