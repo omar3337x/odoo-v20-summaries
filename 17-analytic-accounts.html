@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 17 · 50 حساب إيراد والحل بحساب واحد · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 17 · 50 حساب إيراد والحل بحساب واحد · شرح مصوّر">
+<meta property="og:description" content="مشكلة 50 حساب إيراد في شركة كورسات: ليه الدليل المتضخم بيقتل التقارير، وإزاي Analytic Accounts وPlan وDistribution Model حلّوها بحساب إيراد واحد.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/17-analytic-accounts.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/17-analytic-accounts.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">Odoo Consultant V20 · 17 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="16-service-company-case.html">‹ فيديو 16</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 17</span><span class="sn-sep">·</span><a href="index.html">فهرس الكورس ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n">Odoo V20 · 17 · 12:47</p>
+  <h2>50 حساب إيراد… في شركة كورسات</h2>
+  <p class="en">case study · COA Egypt</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">العميل شركة بتقدم دورات تدريبية: أودو، تكاليف، محاسبة، ضرائب، وأكتر من 40 كورس. المحاسب عامل 50 حساب إيراد في دليل الحسابات، حساب لكل كورس، عشان المدير المالي طالب قائمة دخل لكل كورس على حدة. النتيجة: دليل متضخم، وقائمة دخل بتتحول لـ50 سطر. الفيديو كله عن إزاي اتحلت المشكلة دي بحساب إيراد واحد.</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="17-analytic-accounts.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="525" y="105" width="700" height="310" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M 420 610 L 560 440" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="554,446 578,428 576,456" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4&amp;t=45" target="_blank" rel="noopener">شوف الجزء ده (0:45)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>المحاسب كان بيحل طلب إداري بأداة محاسبية — فطلع الحل تقيل ومش مقروء.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">ليه ده وجع؟</p>
+  <h2>دليل متضخم = تقارير مش مقروءة</h2>
+  <p class="en">bloated chart of accounts</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">في دليل الحسابات، مجموعة الإيراد عندها حساب أب واحد (Operating Income) وابنه Sales — والـ50 حساب كلهم تحته. فقائمة الدخل بتفتح 50 سطر، ومش هتعرف تقارن كورس بكورس حتى على الإكسل. والقاعدة اللي بيقولها المدرب: كل ما دليل الحسابات هادي وبسيط، كل ما تقرا التقارير أحسن — لأن الدليل بينعكس على كل التقارير، مش على قائمة الدخل بس.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 186" role="img" aria-label="شجرة حسابات متضخمة">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="130" y="4" width="140" height="28" rx="6"/><text class="lbl-sm t-mid" x="200" y="24">Operating Income</text>
+        <path class="link-dash" d="M200 34 L200 48"/>
+        <rect class="box" x="150" y="50" width="100" height="26" rx="6"/><text class="lbl-sm t-mid" x="200" y="69">Sales</text>
+        <path class="link-dash" d="M200 78 L200 92 M70 92 L330 92"/>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.25s">
+        <rect class="box-soft" x="14" y="94" width="90" height="24" rx="5"/><text class="lbl-sm t-mid" x="59" y="111">كورس 1</text>
+        <rect class="box-soft" x="112" y="94" width="90" height="24" rx="5"/><text class="lbl-sm t-mid" x="157" y="111">كورس 2</text>
+        <rect class="box-soft" x="210" y="94" width="90" height="24" rx="5"/><text class="lbl-sm t-mid" x="255" y="111">كورس 3</text>
+        <rect class="box-soft" x="308" y="94" width="78" height="24" rx="5"/><text class="lbl-sm t-mid" x="347" y="111">… 47</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.45s">
+        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#6c7480">قائمة الدخل: 50 سطر إيراد</text>
+        <text class="lbl-sm t-mid" x="200" y="174" style="fill:#0f766e">الدليل البسيط = تقارير بسيطة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الحساب في الدليل مش مكان للتحليل — التحليل ليه مكان تاني.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">الفكرة قبل الاسم</p>
+  <h2>عايز تراك cost وrevenue لكل مشروع أو قسم</h2>
+  <p class="en">analytic accounting</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">المطلوب فعليًا: أعرف تكلفة وإيراد كل كورس. ده اسمه في المحاسبة المالية مراكز تكلفة (cost centers)، وفي أودو اسمه Analytic Accounts — محاسبة تحليلية. الفكرة: يفضل حساب إيراد واحد في الدليل، والتحليل اللي جنب القيد هو اللي يقول الكورس. المحاسبين فاكرينها للصناعة والمقاولات بس — المدرب بيقول بتتستخدم في الخدمي والتجاري والصناعي، ومفيش تنفيذ من غيرها.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="حساب واحد وتحليل">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="8" width="150" height="60" rx="9"/><text class="lbl-sm t-mid" x="89" y="32">حساب إيراد واحد</text><text class="lbl-sm t-mid" x="89" y="54" style="fill:#6c7480">Sales</text>
+        <text class="lbl t-mid" x="180" y="42" style="font-size:16px">+</text>
+        <rect class="box" x="200" y="8" width="186" height="60" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="293" y="32" style="fill:#0b5f59">تحليل جنب القيد</text><text class="lbl-sm t-mid" x="293" y="54" style="fill:#0b5f59">كورس أودو / تكاليف / ضرائب</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="102" style="fill:#6c7480">مراكز التكلفة = Analytic Accounts</text>
+        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#0f766e">تفاصيل كاملة من غير تضخيم الدليل</text>
+        <text class="lbl-sm t-mid" x="200" y="160" style="fill:#6c7480">بتتستخدم في الخدمي والتجاري والصناعي</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>حساب واحد + تحليل = تفاصيل كاملة من غير تضخيم الدليل.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">التلات مصطلحات</p>
+  <h2>Plan ثم Account ثم Distribution</h2>
+  <p class="en">plan · account · distribution</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">بعد التفعيل من Configuration ← Settings ← Analytic Accounting، بتلاقي تلات مصطلحات. الـPlan هي «اللي أنا شاغل بالي بيه» — في الحالة دي سمّها Courses. والـAccount هي التفصيل جواها — كورس أودو، كورس تكاليف، كورس ضرائب. والـDistribution Model بيوزع القيد على أكتر من تحليل تلقائي. الـPlan زي البول الكبير اللي بتحط جواه التحليلات.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 184" role="img" aria-label="بلان وأكاونتس">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="90" y="4" width="220" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="200" y="25" style="fill:#0b5f59">Plan · Courses</text>
+        <path class="link-dash" d="M200 36 L200 50 M70 50 L330 50"/>
+        <rect class="box" x="14" y="52" width="90" height="26" rx="5"/><text class="lbl-sm t-mid" x="59" y="70">كورس أودو</text>
+        <rect class="box" x="112" y="52" width="90" height="26" rx="5"/><text class="lbl-sm t-mid" x="157" y="70">Cost Acc</text>
+        <rect class="box" x="210" y="52" width="90" height="26" rx="5"/><text class="lbl-sm t-mid" x="255" y="70">Taxation</text>
+        <rect class="box-soft" x="308" y="52" width="78" height="26" rx="5"/><text class="lbl-sm t-mid" x="347" y="70">…</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="104" style="fill:#6c7480">البلان = اسم المجموعة اللي شاغل بالك بيها</text>
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#0f766e">الأكاونت = الوحدة اللي بتتحسب</text>
+        <text class="lbl-sm t-mid" x="200" y="162" style="fill:#6c7480">نفس البلان تنفع لفروع أو مناديب أو عربيات</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>البلان اسم المجموعة، والأكاونت الوحدة اللي بتتحسب.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">التنفيذ</p>
+  <h2>خطوات على الشاشة</h2>
+  <p class="en">setup steps</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الترتيب اللي اتعمل في الفيديو: تفعيل الميزة من الإعدادات → تعديل الـPlan الافتراضي من «Projects» لـ«Courses» وحفظ → إضافة Analytic Accounts جوه البلان (كورس أودو، كورس Cost Accounting، كورس Taxation) → وبعد كده تستخدم التحليل على القيود والفواتير. ونفس الفكرة تنفع لفروع أو مناديب أو عربيات نقل — البلان بيتغير اسمه بس.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 184" role="img" aria-label="خطوات التنفيذ">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">1 · Settings ← Analytic Accounting: فعّل</text>
+        <rect class="box" x="14" y="40" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="60">2 · غيّر اسم الـPlan من Projects لـCourses</text>
+        <rect class="box" x="14" y="76" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="96">3 · أضف Accounts جوه البلان (كل كورس)</text>
+        <rect class="box" x="14" y="112" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="132" style="fill:#0b5f59">4 · استخدم التحليل على الفواتير والقيود</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="168" style="fill:#0f766e">دليل الحسابات ما اتلمسش</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>بلان واحد بمجموعة أكاونتس = تحليل لكل كورس من غير لمس دليل الحسابات.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">النتيجة</p>
+  <h2>قائمة دخل لكل كورس… جاهزة</h2>
+  <p class="en">profitability per course</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=qPVjzjMd2L4" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الطلب اللي كان شبه مستحيل بقى تقرير جاهز: من Analytic Reports تطلع ربحية كل كورس (إيراد ناقص مصاريف). مش محتاج دومين تاني ولا سيستم تاني — قائمة دخل واحدة، والتحليل هو اللي بيقسّمها. وكمان Automation Rules بتملّي التحليل تلقائي عشان الداتا إنتر ما ينساش.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="ربحية كل كورس">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">Analytic Reports ← Profitability</text>
+        <rect class="box" x="14" y="42" width="180" height="52" rx="9"/><text class="lbl-sm t-mid" x="104" y="64">كورس أودو</text><text class="mono-s t-mid" x="104" y="84">إيراد − مصاريف</text>
+        <rect class="box" x="206" y="42" width="180" height="52" rx="9"/><text class="lbl-sm t-mid" x="296" y="64">كورس تكاليف</text><text class="mono-s t-mid" x="296" y="84">إيراد − مصاريف</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="122" style="fill:#6c7480">Automation Rules تملّي التحليل تلقائي</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#0f766e">قائمة دخل واحدة — التحليل بيقسّمها</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو الدليل بسيط والتحليل مظبوط، التقرير اللي المدير طلبه بيبقى موجود أصلًا.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>خمسة أسئلة على الفيديو</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="50 حساب إيراد، حساب لكل كورس، لأن المدير المالي طالب قائمة دخل لكل كورس على حدة.">
+      <p class="q-text"><span class="q-num">n</span><span>العميل كان عنده كام حساب إيراد، وليه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">حسابين، واحد لكل فرع</button>
+        <button class="opt" type="button">50 حساب، واحد لكل كورس عشان قائمة دخل لكل كورس</button>
+        <button class="opt" type="button">حساب واحد بس</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="دليل متضخم وقائمة دخل بـ50 سطر مش مقروءة، ومينفعش تحللها على الإكسل كمان — والدليل بينعكس على كل التقارير.">
+      <p class="q-text"><span class="q-num">n</span><span>إيه مشكلة الحل ده؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيبطّأ النظام</button>
+        <button class="opt" type="button">بيغلّي الاشتراك</button>
+        <button class="opt" type="button">دليل متضخم وتقارير مش مقروءة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="مراكز تكلفة (cost centers) — تتبع الإيراد والمصروف لكل مشروع أو قسم، وبتتستخدم في الخدمي والتجاري والصناعي.">
+      <p class="q-text"><span class="q-num">n</span><span>Analytic Accounts معناها إيه بالمحاسبة المالية؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">مراكز تكلفة (cost centers)</button>
+        <button class="opt" type="button">حسابات بنكية إضافية</button>
+        <button class="opt" type="button">حسابات ضرائب</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="البلان هي المجموعة اللي شاغل بالك بيها (Courses)، والأكاونت الوحدة اللي بتتحسب جواها (كورس أودو…).">
+      <p class="q-text"><span class="q-num">n</span><span>الفرق بين Plan وAccount؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">مفيش فرق، اسمين لحاجة واحدة</button>
+        <button class="opt" type="button">البلان اسم المجموعة والأكاونت الوحدة اللي بتتحسب</button>
+        <button class="opt" type="button">الأكاونت هو الحساب الأب في الدليل</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="بيوزع العملية على أكتر من تحليل تلقائي، وده بيحل مشكلة الداتا إنتر اللي بيدخل كل حاجة على حساب واحد.">
+      <p class="q-text"><span class="q-num">n</span><span>Analytic Distribution Model بيعمل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيوزع الأرباح على الشركاء</button>
+        <button class="opt" type="button">بيعمل قيود يومية تلقائي</button>
+        <button class="opt" type="button">بيوزع القيد على أكتر من تحليل تلقائي</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [Part 16 | ACC] The client has 50 revenue accounts open! (12:47) · كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
