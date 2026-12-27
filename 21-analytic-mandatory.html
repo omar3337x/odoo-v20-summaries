@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 21 · البلان إجباري ولا اختياري · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 21 · البلان إجباري ولا اختياري · شرح مصوّر">
+<meta property="og:description" content="تريكات Analytic Plans: Applicability لكل Domain، إجباري على فواتير العملاء واختياري على فاتورة المورد، وقاعدة إجبارية على الحسابات بالبريفيكس 450.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/21-analytic-mandatory.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/21-analytic-mandatory.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">Odoo Consultant V20 · 21 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="20-customer-tags.html">‹ فيديو 20</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 21</span><span class="sn-sep">·</span><a href="22-bank-cash-journals.html">فيديو 22 ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n">Odoo V20 · 21 · 11:03</p>
+  <h2>إجباري على الكل… يبقى مشكلة</h2>
+  <p class="en">mandatory vs optional</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">في الفيديو اللي فات خليت التوزيع إجباري (Mandatory) عشان المحاسب ما يمسحهوش. المشكلة إن الإجباري على الكل بيقفل شغل مالهوش علاقة بالتحليل: عميل شركة (B2B) مش تابع لكورس، مفيش عليه تاج، ومالوش تحليل أصلًا — هتعمل إيه؟ الفيديو ده عن التريكات اللي بتخلي الإجباري في مكانه الصح.</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="21-analytic-mandatory.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="525" y="105" width="705" height="400" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M 420 620 L 560 455" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="554,461 578,443 576,471" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY&amp;t=95" target="_blank" rel="noopener">شوف الجزء ده (1:35)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>القاعدة العامة مش دايمًا صح — الإعداد بيتظبط لكل نوع مستند لوحده.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">الفكرة قبل الاسم</p>
+  <h2>الـApplicability بتتحدد لكل Domain</h2>
+  <p class="en">domain</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">قبل الاسم: عايز التحليل إجباري على الفواتير وسايب على حاجات تانية. في البلان فيه خانة Default Applicability (Optional / Mandatory)، وجنبها Domain — والدومين معناه نوع المستند اللي القاعدة بتطبّق عليه: Customer Invoice، Vendor Bill، Miscellaneous (القيود اليدوية)، Sales Order، Purchase Order. مش لازم تخليها إجبارية على الكل — تقدر تحددها لكل نوع.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="الدومينات">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">Customer Invoice · فاتورة عميل</text>
+        <rect class="box" x="14" y="40" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="60">Vendor Bill · فاتورة مورد</text>
+        <rect class="box" x="14" y="76" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="96">Miscellaneous · قيد يدوي</text>
+        <rect class="box" x="14" y="112" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="132">Sales / Purchase Order</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="168" style="fill:#0f766e">لكل دومين Applicability لوحدها</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الدومين = نوع المستند. وده اللي بيخليك تفرّق بين فاتورة كورس وفاتورة شركة.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">المثال اللي بيكسر القاعدة</p>
+  <h2>عميل B2B مالوش تاج… ومش هيعرف يوزّع</h2>
+  <p class="en">b2b customer</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">في الفيديو بيعمل عميل جديد نوعه شركة (B2B) — مش داخل كورس، فمالوش تاج ولا كاتيجوري. أول ما يضيف سطر في فاتورة ويحاول يأكد، النظام يقول: فيه سطر محتاج توزيع تحليلي. والمشكلة الحقيقية إنه مش عارف يوزّع على إيه أصلًا — مفيش كورس يختاره. الإجباري من غير بديل = طريق مسدود.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="طريق مسدود">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="8" width="372" height="32" rx="7"/><text class="lbl-sm t-rs" x="26" y="29">فاتورة B2B · مفيش تاج على العميل</text>
+        <rect class="box" x="14" y="48" width="372" height="32" rx="7" fill="#fdeaea" stroke="#f0a8a8"/><text class="lbl-sm t-rs" x="26" y="69" style="fill:#b91c1c">Confirm → «سطر محتاج توزيع تحليلي»</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="108" style="fill:#6c7480">ومش عارف يوزّع على إيه — مفيش كورس</text>
+        <text class="lbl-sm t-mid" x="200" y="138" style="fill:#0f766e">الإجباري من غير بديل بيوقف الشغل</text>
+        <text class="lbl-sm t-mid" x="200" y="166" style="fill:#6c7480">الحل: تخفيف الدومين مش إلغاء القاعدة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>إجباري على كل حاجة = قفل. إجباري على النوع الصح = رقابة.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">التريكة الأولى</p>
+  <h2>Mandatory على الفواتير… Optional على فاتورة المورد</h2>
+  <p class="en">per-domain setting</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الحل: سيب الإجباري على Customer Invoice، وخلي Vendor Bill اختياري. ليه؟ لأن فاتورة المورد فيها مصاريف مش لازم تتوزع (زي Salaries). وتأكيد عملي في الفيديو: فاتورة عميل من غير توزيع ما بتعديش، وفاتورة مورد بحساب Salaries بتعدّي عادي. نفس البلان، إعدادين مختلفين.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 182" role="img" aria-label="إعداد لكل دومين">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="176" height="56" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="102" y="28" style="fill:#0b5f59">Customer Invoice</text><text class="lbl-sm t-mid" x="102" y="48" style="fill:#0b5f59">Mandatory</text>
+        <rect class="box" x="210" y="6" width="176" height="56" rx="9"/><text class="lbl-sm t-mid" x="298" y="28">Vendor Bill</text><text class="lbl-sm t-mid" x="298" y="48" style="fill:#6c7480">Optional</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="94" style="fill:#6c7480">فاتورة عميل من غير توزيع → مرفوضة</text>
+        <text class="lbl-sm t-mid" x="200" y="122" style="fill:#0f766e">فاتورة مورد Salaries → تعدّي عادي</text>
+        <text class="lbl-sm t-mid" x="200" y="152" style="fill:#6c7480">نفس البلان — إعداد لكل نوع</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>افتح الباب للمصاريف العادية، وسدّه على الإيراد والتحليل.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">الثغرة</p>
+  <h2>بس كده Advertising يقدر يمسح التوزيع</h2>
+  <p class="en">account prefix rule</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">بعد ما خليت فاتورة المورد اختيارية، المحاسب يقدر يمسح توزيع Advertising ويكمّل — وده اللي كنا بنمنعه. التريكة: دومين تاني على Vendor Bill، بس بشرط Account Prefix = 450 (حساب Advertising). يعني: فاتورة المورد اختيارية عمومًا، وإجبارية لو الحساب بيبدأ ب 450. النتيجة: Salaries تعدّي، والدعاية ما تعدّيش غير بتوزيع.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="قاعدة على البريفيكس">
+      <g class="a" style="animation-name:pop;animation-delay:.05s">
+        <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">Domain: Vendor Bill → Optional</text>
+        <rect class="box" x="14" y="40" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="60" style="fill:#0b5f59">+ Domain: Vendor Bill &amp; Prefix 450 → Mandatory</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="100" style="fill:#6c7480">Salaries → يعدّي من غير توزيع</text>
+        <text class="lbl-sm t-mid" x="200" y="128" style="fill:#0f766e">Advertising → لازم توزيع قبل التأكيد</text>
+        <text class="lbl-sm t-mid" x="200" y="158" style="fill:#6c7480">القاعدة الأخص بتغلب القاعدة العامة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>القاعدة العامة + استثناء على الحساب = رقابة بلا وجع.</span></div>
+</section>
+<section class="slide" data-slide="6">
+  <p class="kicker">ملاحظات على الشاشة</p>
+  <h2>حاجات صغيرة بتفرق في الشغل</h2>
+  <p class="en">practical notes</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=iaZKbTtZWtY" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">تلات ملاحظات من الفيديو: (1) الحساب التحليلي اللي عليه قيود مش بيتمسح — اللي من غير قيود ينمسح عادي، عشان هو تحليل مش حساب في الدليل. (2) لو في قيود Draft ناقصة، قائمة الدخل بتطلع برسالة «Unposted journal entries» — تأكد أو امسح المسودات. (3) التحليل من غير تطبيق ومراجعة على قائمة الدخل ملهوش قيمة — المدرب بيقول اسمع الفيديو تاني وطبّق بإيدك.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 178" role="img" aria-label="ملاحظات">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">حساب تحليلي عليه قيود → مش بيتمسح</text>
+        <rect class="box" x="14" y="42" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="62">مسودات ناقصة → رسالة Unposted entries</text>
+        <rect class="box" x="14" y="78" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="98">طبّق وراجع القوائم — مش تحفظ شاشات</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.3s">
+        <text class="lbl-sm t-mid" x="200" y="138" style="fill:#0f766e">التحليل اللي مش مقروء في القوائم = شغل ضايع</text>
+        <text class="lbl-sm t-mid" x="200" y="166" style="fill:#6c7480">التحليل مش حساب — ده تفصيل فوق الحساب</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الإعداد لوحده مش كفاية — لازم تراجع القوائم بعد كل تعديل.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>خمسة أسئلة على الفيديو</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="نوع المستند اللي القاعدة بتطبّق عليه: Customer Invoice، Vendor Bill، Miscellaneous، Sales/Purchase Order — ولكل واحد Applicability لوحدها.">
+      <p class="q-text"><span class="q-num">n</span><span>الـDomain في البلان معناه إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">اسم الشركة</button>
+        <button class="opt" type="button">نوع المستند اللي القاعدة بتطبّق عليه</button>
+        <button class="opt" type="button">نوع العملة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="لأن العميل مالوش تاج/تحليل يختاره المحاسب — فمفيش حاجة يوزّع عليها، والتأكيد بيقف.">
+      <p class="q-text"><span class="q-num">n</span><span>ليه فاتورة عميل B2B بتتخنق لو التوزيع إجباري؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأن السعر غلط</button>
+        <button class="opt" type="button">لأن العميل مش مسجل</button>
+        <button class="opt" type="button">لأن العميل مالوش تحليل يوزّع عليه</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="Customer Invoice إجباري، وVendor Bill اختياري — وبعدين قاعدة تانية تجعل Vendor Bill إجباري على الحسابات اللي بتبدأ بـ450.">
+      <p class="q-text"><span class="q-num">n</span><span>إزاي خفّفنا الإجباري من غير ما نلغي الرقابة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">فاتورة المورد اختيارية + قاعدة إجبارية على البريفيكس 450</button>
+        <button class="opt" type="button">إلغاء الإجباري خالص</button>
+        <button class="opt" type="button">جعل الكل إجباري</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="لأنه مصروف مش تابع لكورس معين؛ الإجباري محتاج يبقى على المصاريف المشتركة زي Advertising.">
+      <p class="q-text"><span class="q-num">n</span><span>ليه Salaries بيعدّي من غير توزيع؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لأنه مصروف كبير</button>
+        <button class="opt" type="button">لأنه مش بيتوزع على الكورسات</button>
+        <button class="opt" type="button">لأن الحساب مش موجود</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="في قيود Draft ناقصة — لازم تتأكد أو تتمسح عشان الأرقام تبقى نظيفة.">
+      <p class="q-text"><span class="q-num">n</span><span>رسالة «Unposted journal entries» في قائمة الدخل معناها إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">النظام واقع</button>
+        <button class="opt" type="button">في ضريبة ناقصة</button>
+        <button class="opt" type="button">في قيود مسودة لم تكتمل</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [Part 20 | ACC] Analytic Plans Tricks: When Is It Mandatory and When Is It Optional? (11:03) · كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
