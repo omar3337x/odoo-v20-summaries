@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Odoo V20 · 10 · استيراد دليل الحسابات · شرح مصوّر</title>
+<title>Odoo V20    · 10 · استيراد دليل الحسابات · شرح مصوّر</title>
 <style>
 :root{
   --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
@@ -119,14 +119,14 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/10-import-chart-of-accounts.html">
 <meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/10-import-chart-of-accounts.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=9">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=10">
 </head>
 <body>
 <a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
 <div class="app">
   <header class="top">
     <div class="top-row">
-      <span class="brand">Odoo Consultant V20 · 10 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="brand"><bdi dir="ltr">Odoo Consultant V20</bdi>    · 10 · شرح مصوّر من كورس إبراهيم رمضان</span>
       <span class="count" id="count">1 / 10</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
@@ -134,11 +134,11 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
   </header>
   
 <section class="slide" data-slide="1">
-  <p class="kicker n">Odoo V20 · 10 · 42:03</p>
+  <p class="kicker n"><bdi dir="ltr">Odoo V20</bdi>    · 10 · 42:03</p>
   <h2>عميل عنده دليل حسابات — تنقله إزاي؟</h2>
-  <p class="en">import the chart of accounts</p>
+  <p class="en"><bdi dir="ltr">import the chart of accounts</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=Bu4FguStaCw" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">الفيديو بيعرض السيناريو الواقعي: عميل عنده نظام محاسبي قديم و35 أو 100 حساب، وعايز ينقلهم لأودو. الحل مش إنك تكتبهم بإيدك — الحل Export من أودو بقالب Import، تعدّله، وترفعه تاني. وفي الطريق في فخ واحد بيوقع أغلب الناس.</p>
+  <p class="lede">الفيديو بيعرض السيناريو الواقعي: عميل عنده نظام محاسبي قديم و35 أو 100 حساب، وعايز ينقلهم لأودو. الحل مش إنك تكتبهم بإيدك — الحل <bdi dir="ltr">Export</bdi>    من أودو بقالب <bdi dir="ltr">Import</bdi>، تعدّله، وترفعه تاني. وفي الطريق في فخ واحد بيوقع أغلب الناس.</p>
 <figure class="frame">
     <div class="shot">
       <img src="10-import-chart-of-accounts.jpg" alt="لقطة من الفيديو">
@@ -154,58 +154,58 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="2">
   <p class="kicker">الفخ الأول</p>
-  <h2>الـParent ID رقم… مش كود</h2>
-  <p class="en">parent id is the database id</p>
-  <p class="lede">عشان تحط حساب تحت أب، أودو عايز Parent Account ID — وده رقم الـID جوه الداتابيز، مش كود الحساب ومش اسمه. الفيديو بيحكي إن ناس كتير في إصدار 20 وقعوا في الفخ ده وكتبوا نص، والاستيراد رفض. الحل: تعمل Export للحسابات وتاخد الـID الصح لكل أب، وتبعته في العمود.</p>
+  <h2>الـ<bdi dir="ltr">Parent ID</bdi>    رقم… مش كود</h2>
+  <p class="en"><bdi dir="ltr">parent id is the database id</bdi></p>
+  <p class="lede">عشان تحط حساب تحت أب، أودو عايز <bdi dir="ltr">Parent Account ID —</bdi>    وده رقم الـ<bdi dir="ltr">ID</bdi>    جوه الداتابيز، مش كود الحساب ومش اسمه. الفيديو بيحكي إن ناس كتير في إصدار 20 وقعوا في الفخ ده وكتبوا نص، والاستيراد رفض. الحل: تعمل <bdi dir="ltr">Export</bdi>    للحسابات وتاخد الـ<bdi dir="ltr">ID</bdi>    الصح لكل أب، وتبعته في العمود.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 186" role="img" aria-label="Parent ID">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="206" y="6" width="180" height="44" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/>
-        <text class="lbl-sm t-mid" x="296" y="25" style="fill:#0b5f59">Parent Account ID</text>
+        <text class="lbl-sm t-mid" x="296" y="25" style="fill:#0b5f59"><tspan unicode-bidi="isolate" direction="ltr">Parent Account ID</tspan></text>
         <text class="mono-s t-mid" x="296" y="41">20787 · رقم</text>
         <rect class="box" x="14" y="6" width="180" height="44" rx="9" fill="#fbeae8" stroke="#e6b3ae"/>
-        <text class="lbl-sm t-mid" x="104" y="25" style="fill:#b3261e">Parent Account</text>
+        <text class="lbl-sm t-mid" x="104" y="25" style="fill:#b3261e"><tspan unicode-bidi="isolate" direction="ltr">Parent Account</tspan></text>
         <text class="lbl-sm t-mid" x="104" y="41" style="fill:#b3261e">نص / كود = خطأ</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.28s">
-        <text class="lbl-sm t-mid" x="200" y="86" style="fill:#6c7480">الطريقة: Export ← Update data ← خد الـID لكل أب</text>
+        <text class="lbl-sm t-mid" x="200" y="86" style="fill:#6c7480">الطريقة: <tspan unicode-bidi="isolate" direction="ltr">Export</tspan> ← <tspan unicode-bidi="isolate" direction="ltr">Update data</tspan> ← خد الـ<tspan unicode-bidi="isolate" direction="ltr">ID</tspan> لكل أب</text>
         <text class="lbl-sm t-mid" x="200" y="116" style="fill:#0f766e">الحساب الأب مالوش أب → سيبه فاضي</text>
         <text class="lbl-sm t-mid" x="200" y="146" style="fill:#6c7480">والابن لازم أبوه يكون موجود قبل الاستيراد</text>
       </g>
     </svg>
   </figure>
   </figure>
-  <div class="take"><span class="dot"></span><span>لو كتبت نص في خانة الـID، الاستيراد هيفشل — وده أشهر خطأ في نقل دليل الحسابات.</span></div>
+  <div class="take"><span class="dot"></span><span>لو كتبت نص في خانة الـ<bdi dir="ltr">ID</bdi>، الاستيراد هيفشل — وده أشهر خطأ في نقل دليل الحسابات.</span></div>
 </section>
 <section class="slide" data-slide="3">
   <p class="kicker">الفخ التاني</p>
   <h2>اختبر… وبعدين استورد</h2>
-  <p class="en">test then import</p>
-  <p class="lede">صفحة الاستيراد فيها زرار Test قبل Import. اختبر الأول، وشوف الأخطاء: «Account code must be unique» معناها إن الكود مكرر، و«Skip if already exists» هي الخيار اللي بيمنع التكرار. والفيديو بيوضح إن الأعمدة في الملف لازم تطابق أسماء الحقول في أودو (Code, Name, Type, Reconcile/Payment Reconcile).</p>
+  <p class="en"><bdi dir="ltr">test then import</bdi></p>
+  <p class="lede">صفحة الاستيراد فيها زرار <bdi dir="ltr">Test</bdi>    قبل <bdi dir="ltr">Import.</bdi>    اختبر الأول، وشوف الأخطاء: <bdi dir="ltr">«Account code must be unique</bdi>» معناها إن الكود مكرر، و<bdi dir="ltr">«Skip if already exists</bdi>» هي الخيار اللي بيمنع التكرار. والفيديو بيوضح إن الأعمدة في الملف لازم تطابق أسماء الحقول في أودو <bdi dir="ltr">(Code, Name, Type, Reconcile/Payment Reconcile).</bdi></p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 196" role="img" aria-label="الاستيراد">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
-        <rect class="box" x="14" y="4" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="22">1 · Accounting ← Configuration ← Chart of Accounts</text>
-        <rect class="box" x="14" y="38" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="56">2 · Upload الملف ← Test</text>
-        <rect class="box" x="14" y="72" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="90">3 · صلّح أخطاء التكرار: Skip if already exists</text>
-        <rect class="box" x="14" y="106" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="124">4 · Import ← واتأكد من العدد</text>
+        <rect class="box" x="14" y="4" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="22">1 · <tspan unicode-bidi="isolate" direction="ltr">Accounting</tspan> ← <tspan unicode-bidi="isolate" direction="ltr">Configuration</tspan> ← <tspan unicode-bidi="isolate" direction="ltr">Chart of Accounts</tspan></text>
+        <rect class="box" x="14" y="38" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="56">2 · <tspan unicode-bidi="isolate" direction="ltr">Upload</tspan> الملف ← <tspan unicode-bidi="isolate" direction="ltr">Test</tspan></text>
+        <rect class="box" x="14" y="72" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="90">3 · صلّح أخطاء التكرار: <tspan unicode-bidi="isolate" direction="ltr">Skip if already exists</tspan></text>
+        <rect class="box" x="14" y="106" width="372" height="28" rx="7"/><text class="lbl-sm t-rs" x="26" y="124">4 · <tspan unicode-bidi="isolate" direction="ltr">Import</tspan> ← واتأكد من العدد</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
-        <text class="lbl-sm t-mid" x="200" y="156" style="fill:#b3261e">Account code must be unique = في كود مكرر</text>
-        <text class="lbl-sm t-mid" x="200" y="182" style="fill:#0f766e">Test الأول دايمًا — الاستيراد مش قابل للتراجع بزرار</text>
+        <text class="lbl-sm t-mid" x="200" y="156" style="fill:#b3261e"><tspan unicode-bidi="isolate" direction="ltr">Account code must be unique =</tspan> في كود مكرر</text>
+        <text class="lbl-sm t-mid" x="200" y="182" style="fill:#0f766e"><tspan unicode-bidi="isolate" direction="ltr">Test</tspan> الأول دايمًا — الاستيراد مش قابل للتراجع بزرار</text>
       </g>
     </svg>
   </figure>
   </figure>
-  <div class="take"><span class="dot"></span><span>Test مش خطوة زيادة — دي اللي بتمنعك تدخل 36 حساب وتكتشف إن 10 منهم مكررين.</span></div>
+  <div class="take"><span class="dot"></span><span><bdi dir="ltr">Test</bdi>    مش خطوة زيادة — دي اللي بتمنعك تدخل 36 حساب وتكتشف إن 10 منهم مكررين.</span></div>
 </section>
 <section class="slide" data-slide="4">
   <p class="kicker">الشغل مع العميل</p>
-  <h2>العميل مش مسؤول عن Parent ID</h2>
-  <p class="en">hide it, handle it</p>
-  <p class="lede">الفيديو بيقول حاجة مهمة في التعامل: العميل عنده تحول رقمي ومتوتر، فمش منطقي تسيبه يملأ عمود تقني زي Parent ID. اعمل العمود مخفي، واطلب منه الأعمدة اللي بيفهمها بس (الكود والاسم والنوع). الباقي إنت تظبطه. وده جزء من قاعدة أكبر في الكورس: «تظبيط الشغل أهم من الشغل» — ملف العميل ودوكيومنتيشن المشروع مش رفاهية.</p>
+  <h2>العميل مش مسؤول عن <bdi dir="ltr">Parent ID</bdi></h2>
+  <p class="en"><bdi dir="ltr">hide it, handle it</bdi></p>
+  <p class="lede">الفيديو بيقول حاجة مهمة في التعامل: العميل عنده تحول رقمي ومتوتر، فمش منطقي تسيبه يملأ عمود تقني زي <bdi dir="ltr">Parent ID.</bdi>    اعمل العمود مخفي، واطلب منه الأعمدة اللي بيفهمها بس (الكود والاسم والنوع). الباقي إنت تظبطه. وده جزء من قاعدة أكبر في الكورس: «تظبيط الشغل أهم من الشغل» — ملف العميل ودوكيومنتيشن المشروع مش رفاهية.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 186" role="img" aria-label="التعامل مع العميل">
@@ -215,7 +215,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
         <text class="lbl-sm t-mid" x="296" y="46">الكود · الاسم · النوع</text>
         <rect class="box" x="14" y="6" width="180" height="56" rx="9"/>
         <text class="lbl-sm t-mid" x="104" y="26">إنت تظبط</text>
-        <text class="lbl-sm t-mid" x="104" y="46">Parent ID · الإعدادات</text>
+        <text class="lbl-sm t-mid" x="104" y="46"><tspan unicode-bidi="isolate" direction="ltr">Parent ID</tspan> · الإعدادات</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.28s">
         <text class="lbl-sm t-mid" x="200" y="92" style="fill:#6c7480">العميل متوتر من التحول الرقمي — متحمّلهوش تفاصيل تقنية</text>
@@ -229,9 +229,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="5">
   <p class="kicker">تنضيف الداتا</p>
-  <h2>خلّي الـAI يرتّب الشيت بدالك</h2>
-  <p class="en">ai data cleaning</p>
-  <p class="lede">دليل حسابات العميل بييجي ملخبط: أسماء متكررة، حسابات من غير أب، تصنيفات غلط. الفيديو بيعرض إنك تدي الـAI (Claude) الملف وتطلب منه بالإنجليزي: نظّف الأسماء، صنّف الحسابات، اعمل الشجرة، وحدّد الأب لكل حساب، وزوّد الحساب الرئيسي الناقص (زي Operating Expenses). الـAI بيعمل الشغل الميكانيكي — وإنت بتراجع.</p>
+  <h2>خلّي الـ<bdi dir="ltr">AI</bdi>    يرتّب الشيت بدالك</h2>
+  <p class="en"><bdi dir="ltr">ai data cleaning</bdi></p>
+  <p class="lede">دليل حسابات العميل بييجي ملخبط: أسماء متكررة، حسابات من غير أب، تصنيفات غلط. الفيديو بيعرض إنك تدي الـ<bdi dir="ltr">AI (Claude)</bdi>    الملف وتطلب منه بالإنجليزي: نظّف الأسماء، صنّف الحسابات، اعمل الشجرة، وحدّد الأب لكل حساب، وزوّد الحساب الرئيسي الناقص (زي <bdi dir="ltr">Operating Expenses).</bdi>    الـ<bdi dir="ltr">AI</bdi>    بيعمل الشغل الميكانيكي — وإنت بتراجع.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 196" role="img" aria-label="تنضيف بالـAI">
@@ -245,32 +245,32 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.28s">
         <rect class="box-soft" x="14" y="56" width="372" height="40" rx="8"/>
-        <text class="lbl-sm t-mid" x="200" y="74">Prompt: clean names · classify · build parent tree</text>
-        <text class="lbl-sm t-mid" x="200" y="90">+ add missing main account (Operating Expenses)</text>
+        <text class="lbl-sm t-mid" x="200" y="74"><tspan unicode-bidi="isolate" direction="ltr">Prompt: clean names</tspan> · <tspan unicode-bidi="isolate" direction="ltr">classify</tspan> · <tspan unicode-bidi="isolate" direction="ltr">build parent tree</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="90">+ <tspan unicode-bidi="isolate" direction="ltr">add missing main account (Operating Expenses)</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.42s">
-        <text class="lbl-sm t-mid" x="200" y="122" style="fill:#6c7480">الـAI بيعمل الميكانيكا — وإنت تراجع وتقرر</text>
+        <text class="lbl-sm t-mid" x="200" y="122" style="fill:#6c7480">الـ<tspan unicode-bidi="isolate" direction="ltr">AI</tspan> بيعمل الميكانيكا — وإنت تراجع وتقرر</text>
         <text class="lbl-sm t-mid" x="200" y="152" style="fill:#0f766e">وده بالظبط اللي بيوفر أيام في مشاريع الترحيل</text>
         <text class="lbl-sm t-mid" x="200" y="180" style="fill:#6c7480">بشرط: تكون فاهم التصنيف الصح قبل ما تراجع</text>
       </g>
     </svg>
   </figure>
   </figure>
-  <div class="take"><span class="dot"></span><span>الـAI بيرتّب، إنت بتقرر — لو مش عارف التصنيف الصح، هتقبل غلط من غير ما تحس.</span></div>
+  <div class="take"><span class="dot"></span><span>الـ<bdi dir="ltr">AI</bdi>    بيرتّب، إنت بتقرر — لو مش عارف التصنيف الصح، هتقبل غلط من غير ما تحس.</span></div>
 </section>
 <section class="slide" data-slide="6">
   <p class="kicker">التصنيف</p>
   <h2>ميزانية ولا نتائج أعمال؟</h2>
-  <p class="en">balance sheet vs P&L accounts</p>
+  <p class="en"><bdi dir="ltr">balance sheet vs P&L accounts</bdi></p>
   <p class="lede">الفيديو بيقسّم الحسابات نصين: حسابات المركز المالي (أصول، التزامات، حقوق ملكية) وحسابات نتائج الأعمال (إيرادات ومصروفات). وجوه نتائج الأعمال في تفاصيل مهمة: الإيراد التشغيلي (أكل عيش الشركة) مقابل أرباح أخرى زي بيع أصل، والمصروفات: تكلفة المبيعات، مصروفات تشغيل (عمومي وإداري + تسويقي وبيعي)، ومصروفات أخرى. والتصنيف الغلط بيفسد التقارير.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 200" role="img" aria-label="تصنيف الحسابات">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="206" y="4" width="180" height="34" rx="8" fill="#e6f2f0" stroke="#9dcfc8"/>
-        <text class="lbl-sm t-mid" x="296" y="25" style="fill:#0b5f59">مركز مالي · Balance Sheet</text>
+        <text class="lbl-sm t-mid" x="296" y="25" style="fill:#0b5f59">مركز مالي · <tspan unicode-bidi="isolate" direction="ltr">Balance Sheet</tspan></text>
         <rect class="box" x="14" y="4" width="180" height="34" rx="8"/>
-        <text class="lbl-sm t-mid" x="104" y="25">نتائج أعمال · P&amp;L</text>
+        <text class="lbl-sm t-mid" x="104" y="25">نتائج أعمال · <tspan unicode-bidi="isolate" direction="ltr">P&amp;L</tspan></text>
       </g>
       <g class="a" style="animation-name:rise;animation-delay:.2s">
         <rect class="box-soft" x="14" y="46" width="372" height="60" rx="8"/>
@@ -281,7 +281,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       <g class="a" style="animation-name:fade;animation-delay:.36s">
         <text class="lbl-sm t-mid" x="200" y="130" style="fill:#b3261e">«مصاريف التشغيل» مش معناها كل مصروف دفعته</text>
         <text class="lbl-sm t-mid" x="200" y="160" style="fill:#0f766e">التصنيف الصح = تقارير بتتحلل، والغلط = أرقام بتتخانق</text>
-        <text class="mono-s t-mid" x="200" y="188">classify once, report forever</text>
+        <text class="mono-s t-mid" x="200" y="188"><tspan unicode-bidi="isolate" direction="ltr">classify once, report forever</tspan></text>
       </g>
     </svg>
   </figure>
@@ -292,26 +292,26 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="Q">
   <p class="kicker">اختبر نفسك</p>
   <h2>خمسة أسئلة على الفيديو</h2>
-  <p class="en">check yourself</p>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
   <div class="quiz" id="quiz">
     <div class="q" data-answer="1" data-why="الفيديو: Export من أودو بقالب Import-compatible، تعدّل الملف، وتستورده — مش كتابة يدوية.">
-      <p class="q-text"><span class="q-num">n</span><span>إزاي تنقل دليل حسابات عميل لأودو؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>إزاي تنقل دليل حسابات عميل لأودو؟</span></p>
       <div class="opts">
         <button class="opt" type="button">تكتبهم بإيدك واحد واحد</button>
-        <button class="opt" type="button">Export بقالب Import ثم تعديل ثم Import</button>
+        <button class="opt" type="button"><bdi dir="ltr">Export</bdi>    بقالب <bdi dir="ltr">Import</bdi>    ثم تعديل ثم <bdi dir="ltr">Import</bdi></button>
         <button class="opt" type="button">تطلب من العميل يكتبهم</button>
       </div>
     </div>
     <div class="q" data-answer="2" data-why="رقم الـID جوه الداتابيز — مش كود الحساب ولا اسمه. كتابة نص في الخانة بتفشل الاستيراد.">
-      <p class="q-text"><span class="q-num">n</span><span>الـParent ID بياخد إيه؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>الـ<bdi dir="ltr">Parent ID</bdi>    بياخد إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">اسم الحساب</button>
         <button class="opt" type="button">كود الحساب</button>
-        <button class="opt" type="button">رقم الـID جوه الداتابيز</button>
+        <button class="opt" type="button">رقم الـ<bdi dir="ltr">ID</bdi>    جوه الداتابيز</button>
       </div>
     </div>
     <div class="q" data-answer="0" data-why="في كود حساب مكرر في الملف أو موجود بالفعل في الداتابيز؛ استخدم Skip if already exists وصلّح التكرار.">
-      <p class="q-text"><span class="q-num">n</span><span>ظهر خطأ «Account code must be unique» — المشكلة إيه؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>ظهر خطأ <bdi dir="ltr">«Account code must be unique</bdi>» — المشكلة إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">كود مكرر</button>
         <button class="opt" type="button">الملف كبير</button>
@@ -319,7 +319,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="1" data-why="الفيديو بيقول تخفيه عن العميل وتظبطه إنت — العميل يملأ الكود والاسم والنوع بس.">
-      <p class="q-text"><span class="q-num">n</span><span>مين اللي يملأ Parent ID؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>مين اللي يملأ <bdi dir="ltr">Parent ID</bdi>؟</span></p>
       <div class="opts">
         <button class="opt" type="button">العميل</button>
         <button class="opt" type="button">إنت (المنفّذ)</button>
@@ -327,7 +327,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="2" data-why="تكلفة المبيعات مرتبطة بالبضاعة، ومصروفات التشغيل هي العمومي والإداري والتسويقي والبيعي اللي بتتحملها عشان تجيب إيراد.">
-      <p class="q-text"><span class="q-num">n</span><span>إيه الفرق بين مصروفات التشغيل وتكلفة المبيعات؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>إيه الفرق بين مصروفات التشغيل وتكلفة المبيعات؟</span></p>
       <div class="opts">
         <button class="opt" type="button">مفيش فرق</button>
         <button class="opt" type="button">التشغيل جزء من تكلفة المبيعات</button>
@@ -337,7 +337,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
     <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
     <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
   </div>
-  <div class="take"><span class="dot"></span><span>المصدر: [Part 9 | ACC] استيراد دليل الحسابات وParent ID وتنظيف الداتا بالـAI (42:03) — كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <div class="take"><span class="dot"></span><span>المصدر: [<bdi dir="ltr">Part 9</bdi>    | <bdi dir="ltr">ACC]</bdi>    استيراد دليل الحسابات و<bdi dir="ltr">Parent ID</bdi>    وتنظيف الداتا بالـ<bdi dir="ltr">AI (42:03) —</bdi>    كورس <bdi dir="ltr">Odoo Consultant V20</bdi>    لإبراهيم رمضان.</span></div>
   <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
 </section>
 </main>
@@ -444,6 +444,6 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 })();
 </script>
 <script>window.SERIES_ID='odoo';</script>
-<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=9" defer></script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=10" defer></script>
 </body>
 </html>

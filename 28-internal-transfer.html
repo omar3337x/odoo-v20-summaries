@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Odoo V20 · 28 · التحويل الداخلي Bank ↔ Cash · شرح مصوّر</title>
+<title>Odoo V20    · 28 · التحويل الداخلي Bank    ↔ Cash    · شرح مصوّر</title>
 <style>
 :root{
   --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
@@ -119,14 +119,14 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/28-internal-transfer.html">
 <meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/28-internal-transfer.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=9">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=10">
 </head>
 <body>
 <a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
 <div class="app">
   <header class="top">
     <div class="top-row">
-      <span class="brand">Odoo Consultant V20 · 28 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="brand"><bdi dir="ltr">Odoo Consultant V20</bdi>    · 28 · شرح مصوّر من كورس إبراهيم رمضان</span>
       <span class="count" id="count">1 / 10</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
@@ -134,11 +134,11 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
   </header>
   
 <section class="slide" data-slide="1">
-  <p class="kicker n">Odoo V20 · 28 · 22:15</p>
+  <p class="kicker n"><bdi dir="ltr">Odoo V20</bdi>    · 28 · 22:15</p>
   <h2>حوّل من البنك للخزنة… صح</h2>
-  <p class="en">internal transfer</p>
+  <p class="en"><bdi dir="ltr">internal transfer</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">سؤال بيتكرر: إزاي أحوّل فلوس من البنك للخزنة من غير قيد يدوي؟ في الإصدارات القديمة كان فيه زرار Internal Transfer جوه الدفع. اتشال، والناس فضلت تعمل قيود يدوية — وده بيعمل لبس. في v20 رجع كـModel جاهز على الداشبورد بحساب وسيط. الفيديو كله عن ده.</p>
+  <p class="lede">سؤال بيتكرر: إزاي أحوّل فلوس من البنك للخزنة من غير قيد يدوي؟ في الإصدارات القديمة كان فيه زرار <bdi dir="ltr">Internal Transfer</bdi>    جوه الدفع. اتشال، والناس فضلت تعمل قيود يدوية — وده بيعمل لبس. في <bdi dir="ltr">v20</bdi>    رجع كـ<bdi dir="ltr">Model</bdi>    جاهز على الداشبورد بحساب وسيط. الفيديو كله عن ده.</p>
 <figure class="frame">
     <div class="shot">
       <img src="28-internal-transfer.jpg" alt="لقطة من الفيديو">
@@ -154,17 +154,17 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="2">
   <p class="kicker">الفكرة قبل الاسم</p>
-  <h2>حساب وسيط اسمه Fund in Transit</h2>
-  <p class="en">transit account</p>
+  <h2>حساب وسيط اسمه <bdi dir="ltr">Fund in Transit</bdi></h2>
+  <p class="en"><bdi dir="ltr">transit account</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">قبل الاسم: لما تحوّل 40,000 من البنك للخزنة، الفلوس بتسيب البنك قبل ما توصل الخزنة. فمين يحملها في النص؟ حساب وسيط قابل للتسوية اسمه Internal Transfer (Fund in Transit). البنك بيتقل، والحساب الوسيط بيزيد — ولما الخزنة تستلم، الوسيط بيتقفل.</p>
+  <p class="lede">قبل الاسم: لما تحوّل 40,000 من البنك للخزنة، الفلوس بتسيب البنك قبل ما توصل الخزنة. فمين يحملها في النص؟ حساب وسيط قابل للتسوية اسمه <bdi dir="ltr">Internal Transfer (Fund in Transit).</bdi>    البنك بيتقل، والحساب الوسيط بيزيد — ولما الخزنة تستلم، الوسيط بيتقفل.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 184" role="img" aria-label="حساب وسيط">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="10" y="8" width="104" height="40" rx="7"/><text class="lbl-sm t-mid" x="62" y="33">البنك</text>
         <path d="M116 28 L146 28" stroke="#e11d48" stroke-width="4" fill="none"/><polygon points="146,22 160,28 146,34" fill="#e11d48"/>
-        <rect class="box" x="162" y="8" width="120" height="40" rx="7" fill="#fbf0e0" stroke="#e6cba0"/><text class="lbl-sm t-mid" x="222" y="33" style="fill:#a85a06">In Transit</text>
+        <rect class="box" x="162" y="8" width="120" height="40" rx="7" fill="#fbf0e0" stroke="#e6cba0"/><text class="lbl-sm t-mid" x="222" y="33" style="fill:#a85a06"><tspan unicode-bidi="isolate" direction="ltr">In Transit</tspan></text>
         <path d="M284 28 L312 28" stroke="#0f766e" stroke-width="4" fill="none"/><polygon points="312,22 326,28 312,34" fill="#0f766e"/>
         <rect class="box" x="328" y="8" width="58" height="40" rx="7"/><text class="lbl-sm t-mid" x="357" y="33">الخزنة</text>
       </g>
@@ -180,17 +180,17 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="3">
   <p class="kicker">التنفيذ</p>
-  <h2>موديل Internal Transfer على الداشبورد</h2>
-  <p class="en">setup</p>
+  <h2>موديل <bdi dir="ltr">Internal Transfer</bdi>    على الداشبورد</h2>
+  <p class="en"><bdi dir="ltr">setup</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">الخطوات في الفيديو: تعمل حساب في الدليل بكود مناسب ونوعه Current وبيسمح بالـReconcile، وبعدها من الداشبورد تفتح قائمة الموديلز وتعمل موديل Internal Transfer مربوط بالحساب ده. بعد كده أي تحويل: Dashboard → New → تكتب الوصف والطرفين والمبلغ → Add & Close.</p>
+  <p class="lede">الخطوات في الفيديو: تعمل حساب في الدليل بكود مناسب ونوعه <bdi dir="ltr">Current</bdi>    وبيسمح بالـ<bdi dir="ltr">Reconcile</bdi>، وبعدها من الداشبورد تفتح قائمة الموديلز وتعمل موديل <bdi dir="ltr">Internal Transfer</bdi>    مربوط بالحساب ده. بعد كده أي تحويل: <bdi dir="ltr">Dashboard</bdi>    → <bdi dir="ltr">New</bdi>    → تكتب الوصف والطرفين والمبلغ → <bdi dir="ltr">Add & Close.</bdi></p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 184" role="img" aria-label="خطوات الإعداد">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
-        <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">1 · حساب وسيط: نوعه Current + Reconcile</text>
-        <rect class="box" x="14" y="40" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="60">2 · Models → Internal Transfer مربوط بالحساب</text>
-        <rect class="box" x="14" y="76" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="96" style="fill:#0b5f59">3 · Dashboard → New → Add &amp; Close</text>
+        <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">1 · حساب وسيط: نوعه <tspan unicode-bidi="isolate" direction="ltr">Current + Reconcile</tspan></text>
+        <rect class="box" x="14" y="40" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="60">2 · <tspan unicode-bidi="isolate" direction="ltr">Models</tspan> → <tspan unicode-bidi="isolate" direction="ltr">Internal Transfer</tspan> مربوط بالحساب</text>
+        <rect class="box" x="14" y="76" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="96" style="fill:#0b5f59">3 · <tspan unicode-bidi="isolate" direction="ltr">Dashboard</tspan> → <tspan unicode-bidi="isolate" direction="ltr">New</tspan> → <tspan unicode-bidi="isolate" direction="ltr">Add &amp; Close</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="134" style="fill:#6c7480">أول ما الموديل يظبط يظهر في القائمة</text>
@@ -204,15 +204,15 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="4">
   <p class="kicker">القيد</p>
   <h2>البنك دائن… والوسيط مدين</h2>
-  <p class="en">journal entry</p>
+  <p class="en"><bdi dir="ltr">journal entry</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">بعد التحويل بـ40,000: قيد اليومية بيقول البنك دائن 40,000 والـInternal Transfer مدين 40,000. وده منطقي: الفلوس خرجت من البنك ولسه ما وصلتش. ولو بصيت على حساب الوسيط في الجنرال ليدجر، تلاقيه 40,000 مدين — عملية تحويل في الطريق.</p>
+  <p class="lede">بعد التحويل بـ40,000: قيد اليومية بيقول البنك دائن 40,000 والـ<bdi dir="ltr">Internal Transfer</bdi>    مدين 40,000. وده منطقي: الفلوس خرجت من البنك ولسه ما وصلتش. ولو بصيت على حساب الوسيط في الجنرال ليدجر، تلاقيه 40,000 مدين — عملية تحويل في الطريق.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 176" role="img" aria-label="قيد التحويل">
       <g class="a" style="animation-name:pop;animation-delay:.05s">
-        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">مدين · Internal Transfer (In Transit)</text><text class="mono-s t-end" x="374" y="26">40,000</text>
-        <rect class="box" x="14" y="42" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="62">دائن · Bank HSBC</text><text class="mono-s t-end" x="374" y="62">40,000</text>
+        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">مدين · <tspan unicode-bidi="isolate" direction="ltr">Internal Transfer (In Transit)</tspan></text><text class="mono-s t-end" x="374" y="26">40,000</text>
+        <rect class="box" x="14" y="42" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="62">دائن · <tspan unicode-bidi="isolate" direction="ltr">Bank HSBC</tspan></text><text class="mono-s t-end" x="374" y="62">40,000</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="102" style="fill:#6c7480">الفلوس خرجت من البنك ولسه ما وصلتش</text>
@@ -227,16 +227,16 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="5">
   <p class="kicker">الإقفال</p>
   <h2>لما الخزنة تستلم… الوسيط يرجع صفر</h2>
-  <p class="en">reconcile transit</p>
+  <p class="en"><bdi dir="ltr">reconcile transit</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">لما أمين الخزنة يدخل Cash In بـ40,000 على خزنة الشركة، الوسيط بيتسوّى مع الحركتين — والرصيد بيرجع صفر. وده اللي بيخليك تلاحظ أي تحويل ضايع: أي رصيد فاضل على حساب الوسيط معناه فلوس خرجت وما وصلتش (أو حد نسي يسجل).</p>
+  <p class="lede">لما أمين الخزنة يدخل <bdi dir="ltr">Cash In</bdi>    بـ40,000 على خزنة الشركة، الوسيط بيتسوّى مع الحركتين — والرصيد بيرجع صفر. وده اللي بيخليك تلاحظ أي تحويل ضايع: أي رصيد فاضل على حساب الوسيط معناه فلوس خرجت وما وصلتش (أو حد نسي يسجل).</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 180" role="img" aria-label="إقفال الوسيط">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
-        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">Cash In 40,000 على الخزنة</text>
+        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26"><tspan unicode-bidi="isolate" direction="ltr">Cash In 40,000</tspan> على الخزنة</text>
         <path class="link-dash" d="M200 38 L200 52"/>
-        <rect class="box" x="14" y="54" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="74" style="fill:#0b5f59">Reconcile → رصيد الوسيط = صفر</text>
+        <rect class="box" x="14" y="54" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="74" style="fill:#0b5f59"><tspan unicode-bidi="isolate" direction="ltr">Reconcile</tspan> → رصيد الوسيط = صفر</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="114" style="fill:#0f766e">رصيد فاضل على الوسيط = تحويل معلّق</text>
@@ -251,17 +251,17 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="6">
   <p class="kicker">حالات عملية</p>
   <h2>عملاء صغيرين… ومحافظ إلكترونية</h2>
-  <p class="en">small clients · e-wallets</p>
+  <p class="en"><bdi dir="ltr">small clients</bdi>    · <bdi dir="ltr">e-wallets</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=46-0wci3trU" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">لو العميل صغير ومفيش فصل أدوار، ممكن تعمل Smart Button على الفاتورة يعمل التحويل بضغطة. ونقطة تانية مهمة: المحافظ الإلكترونية (فودافون كاش، إنستا باي) في مصر مش رسمية، فبتتعامل زي عهدة مؤقتة — والعمولة (1% مثلًا) بتتحول لحساب Commission Expense تلقائيًا بـAutomation Rule، والفرق ما يتحملوش العميل بالكامل.</p>
+  <p class="lede">لو العميل صغير ومفيش فصل أدوار، ممكن تعمل <bdi dir="ltr">Smart Button</bdi>    على الفاتورة يعمل التحويل بضغطة. ونقطة تانية مهمة: المحافظ الإلكترونية (فودافون كاش، إنستا باي) في مصر مش رسمية، فبتتعامل زي عهدة مؤقتة — والعمولة (1% مثلًا) بتتحول لحساب <bdi dir="ltr">Commission Expense</bdi>    تلقائيًا بـ<bdi dir="ltr">Automation Rule</bdi>، والفرق ما يتحملوش العميل بالكامل.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 180" role="img" aria-label="حالات">
       <g class="a" style="animation-name:pop;animation-delay:.05s">
         <rect class="box" x="14" y="6" width="176" height="46" rx="8"/><text class="lbl-sm t-mid" x="102" y="34">عميل صغير</text>
-        <rect class="box" x="210" y="6" width="176" height="46" rx="8"/><text class="lbl-sm t-mid" x="298" y="34">Smart Button</text>
+        <rect class="box" x="210" y="6" width="176" height="46" rx="8"/><text class="lbl-sm t-mid" x="298" y="34"><tspan unicode-bidi="isolate" direction="ltr">Smart Button</tspan></text>
         <rect class="box" x="14" y="60" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="80">محافظ إلكترونية = عهدة مؤقتة</text>
-        <rect class="box" x="14" y="96" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="116" style="fill:#0b5f59">عمولة 1% → Commission Expense تلقائي</text>
+        <rect class="box" x="14" y="96" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="116" style="fill:#0b5f59">عمولة 1% → <tspan unicode-bidi="isolate" direction="ltr">Commission Expense</tspan> تلقائي</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="154" style="fill:#6c7480">العمولة مصروف — مش خصم على العميل</text>
@@ -275,10 +275,10 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="Q">
   <p class="kicker">اختبر نفسك</p>
   <h2>خمسة أسئلة على الفيديو</h2>
-  <p class="en">check yourself</p>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
   <div class="quiz" id="quiz">
     <div class="q" data-answer="1" data-why="حساب وسيط قابل للتسوية (Internal Transfer / Fund in Transit) بيحمل الفلوس لحد ما توصل.">
-      <p class="q-text"><span class="q-num">n</span><span>التحويل الداخلي بيمر على إيه؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>التحويل الداخلي بيمر على إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">حساب مصروف</button>
         <button class="opt" type="button">حساب وسيط قابل للتسوية</button>
@@ -286,23 +286,23 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="2" data-why="مدين: Internal Transfer 40,000، دائن: البنك 40,000 — الفلوس خرجت ولسه ما وصلتش.">
-      <p class="q-text"><span class="q-num">n</span><span>قيد التحويل 40,000 من البنك للخزنة؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>قيد التحويل 40,000 من البنك للخزنة؟</span></p>
       <div class="opts">
         <button class="opt" type="button">مدين بنك / دائن كاش</button>
         <button class="opt" type="button">مدين مصروف / دائن بنك</button>
-        <button class="opt" type="button">مدين Internal Transfer / دائن البنك</button>
+        <button class="opt" type="button">مدين <bdi dir="ltr">Internal Transfer /</bdi>    دائن البنك</button>
       </div>
     </div>
     <div class="q" data-answer="0" data-why="Current وبيسمح بالـReconcile عشان تقدر تقفله لما الفلوس توصل.">
-      <p class="q-text"><span class="q-num">n</span><span>حساب الوسيط نوعه إيه في الدليل؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>حساب الوسيط نوعه إيه في الدليل؟</span></p>
       <div class="opts">
-        <button class="opt" type="button">Current + Reconcile</button>
-        <button class="opt" type="button">Expense</button>
-        <button class="opt" type="button">Income</button>
+        <button class="opt" type="button"><bdi dir="ltr">Current + Reconcile</bdi></button>
+        <button class="opt" type="button"><bdi dir="ltr">Expense</bdi></button>
+        <button class="opt" type="button"><bdi dir="ltr">Income</bdi></button>
       </div>
     </div>
     <div class="q" data-answer="1" data-why="لما الخزنة تستلم وتسجل Cash In وتعمل التسوية مع الطرفين.">
-      <p class="q-text"><span class="q-num">n</span><span>إمتى الوسيط بيرجع صفر؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>إمتى الوسيط بيرجع صفر؟</span></p>
       <div class="opts">
         <button class="opt" type="button">آخر الشهر</button>
         <button class="opt" type="button">لما الخزنة تستلم وتتسوّى الحركتين</button>
@@ -310,7 +310,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="2" data-why="بتتحول لحساب Commission Expense (مصروف) بـAutomation Rule، مش بتتحمل على العميل بالكامل.">
-      <p class="q-text"><span class="q-num">n</span><span>عمولة المحافظ الإلكترونية تتعالج إزاي؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>عمولة المحافظ الإلكترونية تتعالج إزاي؟</span></p>
       <div class="opts">
         <button class="opt" type="button">بتتخصم من الإيراد</button>
         <button class="opt" type="button">بتتجاهل</button>
@@ -320,7 +320,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
     <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
     <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
   </div>
-  <div class="take"><span class="dot"></span><span>المصدر: [Part 27 | ACC] How to Properly Transfer Money from Bank to Cash: Internal Transfer (22:15) · كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <div class="take"><span class="dot"></span><span>المصدر: [<bdi dir="ltr">Part 27</bdi>    | <bdi dir="ltr">ACC] How to Properly Transfer Money from Bank to Cash: Internal Transfer (22:15)</bdi>   · كورس <bdi dir="ltr">Odoo Consultant V20</bdi>    لإبراهيم رمضان.</span></div>
   <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
 </section>
 </main>
@@ -427,6 +427,6 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 })();
 </script>
 <script>window.SERIES_ID='odoo';</script>
-<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=9" defer></script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=10" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Odoo V20 · 30 · موديلات التسوية · شرح مصوّر</title>
+<title>Odoo V20    · 30 · موديلات التسوية · شرح مصوّر</title>
 <style>
 :root{
   --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
@@ -119,14 +119,14 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/30-reconciliation-models.html">
 <meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/30-reconciliation-models.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=9">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=10">
 </head>
 <body>
 <a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
 <div class="app">
   <header class="top">
     <div class="top-row">
-      <span class="brand">Odoo Consultant V20 · 30 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="brand"><bdi dir="ltr">Odoo Consultant V20</bdi>    · 30 · شرح مصوّر من كورس إبراهيم رمضان</span>
       <span class="count" id="count">1 / 10</span>
     </div>
     <div class="track"><div class="bar" id="bar"></div></div>
@@ -134,9 +134,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
   </header>
   
 <section class="slide" data-slide="1">
-  <p class="kicker n">Odoo V20 · 30 · 7:42</p>
+  <p class="kicker n"><bdi dir="ltr">Odoo V20</bdi>    · 30 · 7:42</p>
   <h2>مصاريف الموقع… من غير قيد لكل جنيه</h2>
-  <p class="en">reconciliation models</p>
+  <p class="en"><bdi dir="ltr">reconciliation models</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=uztByRk73T0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
   <p class="lede">موظف في موقع بيصرف كل يوم: مية وشاي وقهوة وغدا. مفيش فواتير ضريبية، ومفيش مورد رسمي. لو دخل كل عملية على الداشبورد هيتعب، ولو سجلها كقيد واحد محتاج حد يختار الحساب كل مرة. الفيديو بيعمل موديل تسوية يختار الحساب تلقائي من وصف الحركة.</p>
 <figure class="frame">
@@ -155,21 +155,21 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="2">
   <p class="kicker">الفكرة قبل الاسم</p>
   <h2>موديل: وصف مطابق → حساب جاهز</h2>
-  <p class="en">model rule</p>
+  <p class="en"><bdi dir="ltr">model rule</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=uztByRk73T0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">قبل الاسم: عايز أي حركة في وصفها «مصاريف موقع» تنزل على حساب Hospitality Expense من غير تدخل. ده الـReconciliation Model: تحدد فيه شرط (Label contains كلمة معينة) + الحساب + نوع الحركة + هل يسوّي تلقائي. وأهم إعداد: To Check (توقف للمراجعة) ولا Auto-validate (تمشي لوحدها).</p>
+  <p class="lede">قبل الاسم: عايز أي حركة في وصفها «مصاريف موقع» تنزل على حساب <bdi dir="ltr">Hospitality Expense</bdi>    من غير تدخل. ده الـ<bdi dir="ltr">Reconciliation Model:</bdi>    تحدد فيه شرط <bdi dir="ltr">(Label contains</bdi>    كلمة معينة) + الحساب + نوع الحركة + هل يسوّي تلقائي. وأهم إعداد: <bdi dir="ltr">To Check (</bdi>توقف للمراجعة) ولا <bdi dir="ltr">Auto-validate (</bdi>تمشي لوحدها).</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 184" role="img" aria-label="موديل تسوية">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
         <rect class="box" x="14" y="4" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="24">الوصف يحتوي: مصاريف موقع</text>
         <path class="link-dash" d="M200 36 L200 50"/>
-        <rect class="box" x="14" y="52" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="72" style="fill:#0b5f59">الحساب: Hospitality Expense</text>
-        <rect class="box" x="14" y="88" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="108">To Check ← أو → Auto-validate</text>
+        <rect class="box" x="14" y="52" width="372" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="26" y="72" style="fill:#0b5f59">الحساب: <tspan unicode-bidi="isolate" direction="ltr">Hospitality Expense</tspan></text>
+        <rect class="box" x="14" y="88" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="108"><tspan unicode-bidi="isolate" direction="ltr">To Check</tspan> ← أو → <tspan unicode-bidi="isolate" direction="ltr">Auto-validate</tspan></text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
-        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#6c7480">Auto = الحركة تتحل لوحدها</text>
-        <text class="lbl-sm t-mid" x="200" y="174" style="fill:#0f766e">To Check = تستنى عين المحاسب</text>
+        <text class="lbl-sm t-mid" x="200" y="146" style="fill:#6c7480"><tspan unicode-bidi="isolate" direction="ltr">Auto =</tspan> الحركة تتحل لوحدها</text>
+        <text class="lbl-sm t-mid" x="200" y="174" style="fill:#0f766e"><tspan unicode-bidi="isolate" direction="ltr">To Check =</tspan> تستنى عين المحاسب</text>
       </g>
     </svg>
   </figure>
@@ -178,21 +178,21 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 </section>
 <section class="slide" data-slide="3">
   <p class="kicker">التجربة</p>
-  <h2>To Check الأول… وبعدين Auto</h2>
-  <p class="en">to check vs auto</p>
+  <h2><bdi dir="ltr">To Check</bdi>    الأول… وبعدين <bdi dir="ltr">Auto</bdi></h2>
+  <p class="en"><bdi dir="ltr">to check vs auto</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=uztByRk73T0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">في الفيديو بيعمل الموديل بـTo Check، يدخل حركة «مصاريف موقع» 1,000 من الخزنة، ويعمل Add & Close — الحركة بتقف في Reconciliation Models مستنية موافقة. بعد ما يغيّرها لـAuto-validate، الحركة بتتسوّى لوحدها والحساب بيتحدد من غير تدخل. وده الفرق بين مساعد وبديل.</p>
+  <p class="lede">في الفيديو بيعمل الموديل بـ<bdi dir="ltr">To Check</bdi>، يدخل حركة «مصاريف موقع» 1,000 من الخزنة، ويعمل <bdi dir="ltr">Add & Close —</bdi>    الحركة بتقف في <bdi dir="ltr">Reconciliation Models</bdi>    مستنية موافقة. بعد ما يغيّرها لـ<bdi dir="ltr">Auto-validate</bdi>، الحركة بتتسوّى لوحدها والحساب بيتحدد من غير تدخل. وده الفرق بين مساعد وبديل.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 180" role="img" aria-label="مقارنة">
       <g class="a" style="animation-name:pop;animation-delay:.05s">
-        <rect class="box" x="14" y="6" width="176" height="60" rx="9" fill="#fbf0e0" stroke="#e6cba0"/><text class="lbl-sm t-mid" x="102" y="30" style="fill:#a85a06">To Check</text><text class="lbl-sm t-mid" x="102" y="50" style="fill:#a85a06">تستنى موافقة</text>
-        <rect class="box" x="210" y="6" width="176" height="60" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="298" y="30" style="fill:#0b5f59">Auto-validate</text><text class="lbl-sm t-mid" x="298" y="50" style="fill:#0b5f59">تتحل لوحدها</text>
+        <rect class="box" x="14" y="6" width="176" height="60" rx="9" fill="#fbf0e0" stroke="#e6cba0"/><text class="lbl-sm t-mid" x="102" y="30" style="fill:#a85a06"><tspan unicode-bidi="isolate" direction="ltr">To Check</tspan></text><text class="lbl-sm t-mid" x="102" y="50" style="fill:#a85a06">تستنى موافقة</text>
+        <rect class="box" x="210" y="6" width="176" height="60" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="298" y="30" style="fill:#0b5f59"><tspan unicode-bidi="isolate" direction="ltr">Auto-validate</tspan></text><text class="lbl-sm t-mid" x="298" y="50" style="fill:#0b5f59">تتحل لوحدها</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
-        <text class="lbl-sm t-mid" x="200" y="102" style="fill:#6c7480">ابدأ بـTo Check عشان تتأكد من الشرط</text>
-        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#0f766e">وبعدها حوّل لـAuto</text>
-        <text class="lbl-sm t-mid" x="200" y="160" style="fill:#6c7480">واللي مش متأكد منه سيبه To Check</text>
+        <text class="lbl-sm t-mid" x="200" y="102" style="fill:#6c7480">ابدأ بـ<tspan unicode-bidi="isolate" direction="ltr">To Check</tspan> عشان تتأكد من الشرط</text>
+        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#0f766e">وبعدها حوّل لـ<tspan unicode-bidi="isolate" direction="ltr">Auto</tspan></text>
+        <text class="lbl-sm t-mid" x="200" y="160" style="fill:#6c7480">واللي مش متأكد منه سيبه <tspan unicode-bidi="isolate" direction="ltr">To Check</tspan></text>
       </g>
     </svg>
   </figure>
@@ -202,20 +202,20 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="4">
   <p class="kicker">حالة تانية</p>
   <h2>مصاريف البنك: عمولة + ضريبة</h2>
-  <p class="en">bank fees</p>
+  <p class="en"><bdi dir="ltr">bank fees</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=uztByRk73T0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">موديل تاني لحساب مصاريف البنك (Bank Fees): الحركة اللي وصفها «bank fees» تنزل على حساب Bank Fees ونوعها Expense، وتتسوّى تلقائي. والفيديو بيوضح غلطة شائعة: الحساب الافتراضي كان Golden Tax (حساب ضريبة) — فبيغيّره. وفي حالة إن البنك بيخصم ضريبة على العمولة، بتقسّم المبلغ سطرين: العمولة والضريبة.</p>
+  <p class="lede">موديل تاني لحساب مصاريف البنك <bdi dir="ltr">(Bank Fees):</bdi>    الحركة اللي وصفها <bdi dir="ltr">«bank fees</bdi>» تنزل على حساب <bdi dir="ltr">Bank Fees</bdi>    ونوعها <bdi dir="ltr">Expense</bdi>، وتتسوّى تلقائي. والفيديو بيوضح غلطة شائعة: الحساب الافتراضي كان <bdi dir="ltr">Golden Tax (</bdi>حساب ضريبة) — فبيغيّره. وفي حالة إن البنك بيخصم ضريبة على العمولة، بتقسّم المبلغ سطرين: العمولة والضريبة.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 180" role="img" aria-label="مصاريف البنك">
       <g class="a" style="animation-name:rise;animation-delay:.05s">
-        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">الوصف: bank fees → Bank Fees (Expense)</text>
+        <rect class="box" x="14" y="6" width="372" height="30" rx="7"/><text class="lbl-sm t-rs" x="26" y="26">الوصف: <tspan unicode-bidi="isolate" direction="ltr">bank fees</tspan> → <tspan unicode-bidi="isolate" direction="ltr">Bank Fees (Expense)</tspan></text>
         <rect class="box" x="14" y="42" width="176" height="30" rx="7"/><text class="lbl-sm t-mid" x="102" y="62">العمولة</text>
         <rect class="box" x="210" y="42" width="176" height="30" rx="7"/><text class="lbl-sm t-mid" x="298" y="62">ضريبة العمولة</text>
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="102" style="fill:#e11d48">الحساب الافتراضي كان ضريبة — غلط</text>
-        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#0f766e">والخصم بيتقسم: عمولة + VAT</text>
+        <text class="lbl-sm t-mid" x="200" y="130" style="fill:#0f766e">والخصم بيتقسم: عمولة + <tspan unicode-bidi="isolate" direction="ltr">VAT</tspan></text>
         <text class="lbl-sm t-mid" x="200" y="160" style="fill:#6c7480">موديل واحد يظبط الاتنين</text>
       </g>
     </svg>
@@ -226,9 +226,9 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="5">
   <p class="kicker">الخلاصة</p>
   <h2>إمتى الموديل أنفع من اليد؟</h2>
-  <p class="en">when to use</p>
+  <p class="en"><bdi dir="ltr">when to use</bdi></p>
   <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=uztByRk73T0" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
-  <p class="lede">الموديل أنفع لما الحركة بتتكرر بنفس الوصف ونفس الحساب: مصاريف موقع، مصاريف بنك، اشتراكات، إيجارات. مش أنفع لما كل حركة ليها حساب مختلف. وابدأ دائمًا بـTo Check، ولما تتأكد إن الوصف بيتكتب بنفس الطريقة، حوّل لـAuto — وإلا هتلقى حركات اتسوت على حساب غلط.</p>
+  <p class="lede">الموديل أنفع لما الحركة بتتكرر بنفس الوصف ونفس الحساب: مصاريف موقع، مصاريف بنك، اشتراكات، إيجارات. مش أنفع لما كل حركة ليها حساب مختلف. وابدأ دائمًا بـ<bdi dir="ltr">To Check</bdi>، ولما تتأكد إن الوصف بيتكتب بنفس الطريقة، حوّل لـ<bdi dir="ltr">Auto —</bdi>    وإلا هتلقى حركات اتسوت على حساب غلط.</p>
   <figure>
 <figure>
     <svg viewBox="0 0 400 176" role="img" aria-label="إمتى تستخدم">
@@ -238,7 +238,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </g>
       <g class="a" style="animation-name:fade;animation-delay:.3s">
         <text class="lbl-sm t-mid" x="200" y="96" style="fill:#6c7480">الموديل للمتكرر بس</text>
-        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#0f766e">وابدأ To Check</text>
+        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#0f766e">وابدأ <tspan unicode-bidi="isolate" direction="ltr">To Check</tspan></text>
         <text class="lbl-sm t-mid" x="200" y="154" style="fill:#6c7480">والوصف لازم يبقى ثابت</text>
       </g>
     </svg>
@@ -250,10 +250,10 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 <section class="slide" data-slide="Q">
   <p class="kicker">اختبر نفسك</p>
   <h2>خمسة أسئلة على الفيديو</h2>
-  <p class="en">check yourself</p>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
   <div class="quiz" id="quiz">
     <div class="q" data-answer="1" data-why="بيحدد الحساب (والتسوية) تلقائي لما وصف الحركة يطابق شرط معين.">
-      <p class="q-text"><span class="q-num">n</span><span>Reconciliation Model بيعمل إيه؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span><bdi dir="ltr">Reconciliation Model</bdi>    بيعمل إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">بيعمل فاتورة</button>
         <button class="opt" type="button">بيحدد الحساب والتسوية من الوصف</button>
@@ -261,15 +261,15 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="2" data-why="To Check بتستنى مراجعة المحاسب، وAuto بتمشي وتتسوى لوحدها.">
-      <p class="q-text"><span class="q-num">n</span><span>الفرق بين To Check وAuto-validate؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>الفرق بين <bdi dir="ltr">To Check</bdi>، <bdi dir="ltr">Auto-validate</bdi>؟</span></p>
       <div class="opts">
         <button class="opt" type="button">مفيش فرق</button>
-        <button class="opt" type="button">To Check أسرع</button>
-        <button class="opt" type="button">To Check للمراجعة وAuto تتحل لوحدها</button>
+        <button class="opt" type="button"><bdi dir="ltr">To Check</bdi>    أسرع</button>
+        <button class="opt" type="button"><bdi dir="ltr">To Check</bdi>    للمراجعة و<bdi dir="ltr">Auto</bdi>    تتحل لوحدها</button>
       </div>
     </div>
     <div class="q" data-answer="0" data-why="عشان يتأكد إن الشرط بيشتغل صح قبل ما يسيبه يتسوى لوحده.">
-      <p class="q-text"><span class="q-num">n</span><span>ليه المدرب بيبدأ بـTo Check؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>ليه المدرب بيبدأ بـ<bdi dir="ltr">To Check</bdi>؟</span></p>
       <div class="opts">
         <button class="opt" type="button">يتأكد من الشرط الأول</button>
         <button class="opt" type="button">عشان أسرع</button>
@@ -277,7 +277,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="1" data-why="الحساب الافتراضي كان Golden Tax (ضريبة) بدل Bank Fees — فبيغيّره.">
-      <p class="q-text"><span class="q-num">n</span><span>غلطة مصاريف البنك في الفيديو كانت إيه؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>غلطة مصاريف البنك في الفيديو كانت إيه؟</span></p>
       <div class="opts">
         <button class="opt" type="button">المبلغ غلط</button>
         <button class="opt" type="button">الحساب كان ضريبة بدل مصاريف بنك</button>
@@ -285,7 +285,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
       </div>
     </div>
     <div class="q" data-answer="2" data-why="لما الحركة تتكرر بنفس الوصف ونفس الحساب — مش لما كل حركة مختلفة.">
-      <p class="q-text"><span class="q-num">n</span><span>إمتى الموديل أنفع؟</span></p>
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>إمتى الموديل أنفع؟</span></p>
       <div class="opts">
         <button class="opt" type="button">في كل الحركات</button>
         <button class="opt" type="button">لما المبالغ كبيرة</button>
@@ -295,7 +295,7 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
     <p class="score" id="score" role="status">جاوبت 0 من 5، وصح 0.</p>
     <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
   </div>
-  <div class="take"><span class="dot"></span><span>المصدر: [Part 29 | ACC] Reconciliation Models: Automating Site and Bank Expenses (7:42) · كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <div class="take"><span class="dot"></span><span>المصدر: [<bdi dir="ltr">Part 29</bdi>    | <bdi dir="ltr">ACC] Reconciliation Models: Automating Site and Bank Expenses (7:42)</bdi>    · كورس <bdi dir="ltr">Odoo Consultant V20</bdi>    لإبراهيم رمضان.</span></div>
   <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
 </section>
 </main>
@@ -402,6 +402,6 @@ details.gloss dd{margin:1px 0 0;color:#3a4048}
 })();
 </script>
 <script>window.SERIES_ID='odoo';</script>
-<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=9" defer></script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=10" defer></script>
 </body>
 </html>
