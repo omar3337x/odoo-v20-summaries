@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 12 · اليوميات والمرتجعات · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 12 · اليوميات والمرتجعات · شرح مصوّر">
+<meta property="og:description" content="اليوميات في أودو: ليه يومية لكل نوع عملية، السيكوانس، والحساب الافتراضي، وإشعار دائن بسيريال مستقل.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/12-journals.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/12-journals.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand">Odoo Consultant V20 · 12 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="11-accounting-cycle.html">‹ فيديو 11</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 12</span><span class="sn-sep">·</span><a href="13-invoices-and-bills.html">فيديو 13 ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n">Odoo V20 · 12 · 6:44</p>
+  <h2>فين بيتسجل القيد؟ في الجورنال</h2>
+  <p class="en">journals</p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=s6Y-4KEwSqo" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">بعد ما فهمنا إن كل معاملة بتتسجل في طرفين، السؤال: فين بيتسجلوا؟ الإجابة اليومية أو Journal — ودي مش ورقة، دي إعداد جوه أودو (Configuration ← Journals). والفرق بينها وبين الدفتر اليدوي إن كل نوع عملية له يومية مستقلة.</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="12-journals.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="630" y="150" width="620" height="270" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M576 450 L658 330" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="652,324 670,318 666,340" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=s6Y-4KEwSqo&amp;t=14" target="_blank" rel="noopener">شوف الجزء ده (0:14)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>من غير يومية مبيعات، مش هتقدر تعمل فاتورة عميل — وده مش إعداد اختياري، ده أساس أودو.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">الفكرة قبل الاسم</p>
+  <h2>يومية لكل نوع عملية… مش دفتر واحد</h2>
+  <p class="en">french daybook model</p>
+  <p class="lede">أودو بيمشي على المدرسة الفرنسية: يومية لكل نوع عملية. عندك ست أنواع: مبيعات، مشتريات، خزنة، بنك، كريديت كارد، ومتفرقات. أما المدرسة الأمريكية فبتستخدم دفتر أستاذ واحد لكل حاجة. الفرق مش شكلي: لو أرشفت يومية المبيعات، أول ما تحاول تعمل فاتورة عميل هيطلع لك إيرور لأن مفيش يومية تسجل فيها.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 196" role="img" aria-label="أنواع اليوميات">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="268" y="4" width="118" height="34" rx="8" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="327" y="25" style="fill:#0b5f59">Sales</text>
+        <rect class="box" x="141" y="4" width="118" height="34" rx="8"/><text class="lbl-sm t-mid" x="200" y="25">Purchases</text>
+        <rect class="box" x="14" y="4" width="118" height="34" rx="8"/><text class="lbl-sm t-mid" x="73" y="25">Cash</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.18s">
+        <rect class="box" x="268" y="46" width="118" height="34" rx="8"/><text class="lbl-sm t-mid" x="327" y="67">Bank</text>
+        <rect class="box" x="141" y="46" width="118" height="34" rx="8"/><text class="lbl-sm t-mid" x="200" y="67">Credit Card</text>
+        <rect class="box" x="14" y="46" width="118" height="34" rx="8"/><text class="lbl-sm t-mid" x="73" y="67">Misc.</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.34s">
+        <text class="lbl-sm t-mid" x="200" y="106" style="fill:#6c7480">6 أنواع = 6 دفاتر · فرنسية مش أمريكية</text>
+        <text class="lbl-sm t-mid" x="200" y="136" style="fill:#b3261e">أرشف يومية المبيعات → إيرور في أي فاتورة عميل</text>
+        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#0f766e">كل يومية ليها حساب افتراضي وسيكوانس خاص بيها</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>اليومية بتحدد نوع العملية والترقيم والحساب الافتراضي — مش مجرد اسم في قائمة.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">الترقيم والمرتجعات</p>
+  <h2>INV/2026/0001… والمرتجع له سيريال لوحده</h2>
+  <p class="en">sequence & credit note</p>
+  <p class="lede">كل فاتورة بتاخد سيكوانس من اليومية: INV/السنة/الرقم، وتقدر تعدّله من إعدادات السيكوانس. والحساب الافتراضي للإيراد بييجي من Product Category مش من الفاتورة. وأهم نقطة: لو الخيار Dedicated Credit Note Sequence مفعّل، المرتجع مابياخدش رقم فاتورة جديد — بياخد سيريال مخصص للمرتجعات، وده اللي بيخلي الإشعار الدائن واضح للضرايب والجهات الحكومية.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 200" role="img" aria-label="السيكوانس والكريت نوت">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="206" y="4" width="180" height="52" rx="9" fill="#e6f2f0" stroke="#9dcfc8"/>
+        <text class="mono-s t-mid" x="296" y="24">INV/2026/0001</text>
+        <text class="lbl-sm t-mid" x="296" y="44" style="fill:#0b5f59">فاتورة عميل</text>
+        <rect class="box" x="14" y="4" width="180" height="52" rx="9"/>
+        <text class="mono-s t-mid" x="104" y="24">RINV/2026/0001</text>
+        <text class="lbl-sm t-mid" x="104" y="44">إشعار دائن</text>
+      </g>
+      <g class="a" style="animation-name:rise;animation-delay:.22s">
+        <rect class="box-soft" x="14" y="64" width="372" height="44" rx="8"/>
+        <text class="lbl-sm t-mid" x="200" y="82">Default Account للإيراد بييجي من Product Category</text>
+        <text class="lbl-sm t-mid" x="200" y="100">مش من الفاتورة — عشان كده بتلاقيه متعبّى لوحده</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.38s">
+        <text class="lbl-sm t-mid" x="200" y="132" style="fill:#0f766e">Credit Note = إشعار دائن (مرتجع أو سعر أعلى)</text>
+        <text class="lbl-sm t-mid" x="200" y="158" style="fill:#6c7480">Debit Note = إشعار مدين (سعر أقل)</text>
+        <text class="lbl-sm t-mid" x="200" y="186" style="fill:#b3261e">Dedicated sequence = مرتجع برقم مستقل، مش فاتورة جديدة</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>المرتجع مش فاتورة جديدة — لو خلطت الترقيم، تقارير الضرايب بتبوظ قبل أي حاجة تانية.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>أربعة أسئلة على الفيديو</h2>
+  <p class="en">check yourself</p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="اليومية هي المكان اللي بيتسجل فيه القيد، وليها نوع وحساب افتراضي وسيكوانس — بتتظبط من Configuration ← Journals.">
+      <p class="q-text"><span class="q-num">n</span><span>إيه هي الـJournal في أودو؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">ورقة في الدرج</button>
+        <button class="opt" type="button">إعداد بيسجل فيه القيود بنوع العملية</button>
+        <button class="opt" type="button">تقرير مالي</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الفيديو بيقول: مش هتقدر تعمل فاتورة عميل، لأن مفيش يومية مبيعات تسجل فيها العملية.">
+      <p class="q-text"><span class="q-num">n</span><span>أرشفنا يومية المبيعات — إيه اللي يحصل؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">مفيش حاجة</button>
+        <button class="opt" type="button">الفواتير بتتحول لمشتريات</button>
+        <button class="opt" type="button">إيرور ومش هتقدر تعمل فاتورة عميل</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="من الـProduct Category أو بروفايل المنتج — مش من الفاتورة نفسها، وده سبب إنه بيلاقيه متعبّى تلقائيًا.">
+      <p class="q-text"><span class="q-num">n</span><span>حساب الإيراد الافتراضي بييجي منين؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">من Product Category</button>
+        <button class="opt" type="button">من المستخدم</button>
+        <button class="opt" type="button">من الضرايب</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="بيخلي المرتجع ياخد سيريال مخصص للمرتجعات بدل ما ياخد رقم فاتورة جديد — وده بيظبط شكل الإشعارات قدام الضرايب.">
+      <p class="q-text"><span class="q-num">n</span><span>إيه فايدة Dedicated Credit Note Sequence؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيخلي الفاتورة أسرع</button>
+        <button class="opt" type="button">المرتجع ياخد سيريال مستقل</button>
+        <button class="opt" type="button">بيلغي المرتجعات</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 4، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [Part 11 | ACC] اليوميات ويومية المبيعات والإشعارات الدائنة (6:44) — كورس Odoo Consultant V20 لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js" defer></script>
+</body>
+</html>
