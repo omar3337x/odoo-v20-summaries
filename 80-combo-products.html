@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 80 · منتجات الكومبو · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 80 · منتجات الكومبو · شرح مصوّر">
+<meta property="og:description" content="منتجات الكومبو في أودو 20: نوع المنتج، الاختيارات، أسعار العرض، وأثرها على التسليم مقارنة بالـKit.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/80-combo-products.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/80-combo-products.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=11">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand"><bdi dir="ltr">Odoo Consultant V20</bdi>  · 80 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="79-variant-creation.html">‹ فيديو 79</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 80</span><span class="sn-sep">·</span><a href="index.html">فهرس الكورس ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n"><bdi dir="ltr">Odoo V20</bdi>  · 80 · 8:16</p>
+  <h2>بعت الحاجة… ومعاها حاجة</h2>
+  <p class="en"><bdi dir="ltr">combo products</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الكومبو هو إنك تبيع منتج ومعاه منتج تاني، والعميل يختار من مجموعة. المدرب بيدّي مثال الشاورما مع الكول سلو، واللابتوب مع الشنطة أو الرام. المثال الجاري: عرضين — <bdi dir="ltr">ABC</bdi>  فيه شاشة سمارت 70 بوصة، و<bdi dir="ltr">XYZ</bdi>  فيه مادة خام — والعميل ياخد واحد من كل مجموعة بسعر العرض.</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="80-combo-products.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="46" y="316" width="330" height="200" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M 760 700 L 440 522" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="434,528 468,514 456,546" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE&amp;t=45" target="_blank" rel="noopener">شوف الجزء ده (0:45)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>عرض واحد… واختيارات جواه.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">التعريف</p>
+  <h2>نوع المنتج: <bdi dir="ltr">Combo</bdi></h2>
+  <p class="en"><bdi dir="ltr">product type</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">بتعمل منتج جديد، وفي نوع المنتج تختار <bdi dir="ltr">Combo</bdi>، وتدوس <bdi dir="ltr">Create combo choice.</bdi>  كل <bdi dir="ltr">Choice</bdi>  بيبقى مجموعة اختيارات — <bdi dir="ltr">ABC</bdi>  مثلًا — وجواها تختار المنتجات اللي بتنتمي لنفس النوع. المدرب بيأكد على شرط: الاختيارات جوه المجموعة لازم تكون منتجات متشابهة، لأن العميل بيختار واحد بس منها.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="النوع">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="26" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="24" style="fill:#0b5f59">Product Type: Combo</text>
+        <rect class="box" x="10" y="38" width="185" height="26" rx="6"/><text class="lbl-sm t-rs" x="20" y="56">Choice: ABC</text>
+        <rect class="box" x="205" y="38" width="185" height="26" rx="6"/><text class="lbl-sm t-rs" x="215" y="56">Choice: XYZ</text>
+        <rect class="box" x="10" y="70" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="88">وكل Choice جواه منتجات متشابهة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#6c7480">زي عرض الوجبة في مطعم</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#0f766e">تختار صنف من كل خانة</text>
+        <text class="lbl-sm t-mid" x="200" y="176" style="fill:#6c7480">والسعر واحد للعرض</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>اختيارات متشابهة… مش أي حاجة مع أي حاجة.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">السعر</p>
+  <h2>كل سطر له سعر الكومبو</h2>
+  <p class="en"><bdi dir="ltr">combo price</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">جوه الكومبو مش بتحدد خصم على الفاتورة، لكن بتحدد لكل منتج سعره في العرض: الشاشة بـ1900 بدل 2000، والمادة بـ290 بدل 300. أودو بتجمعهم في سطر واحد على العرض. المدرب بيوري إن الحقل اسمه <bdi dir="ltr">Extra Price</bdi>  لكن المعنى هنا سعر الكومبو نفسه، فالرقم اللي بتكتبه هو اللي هيتباع بيه.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="السعر">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="24">شاشة 70 بوصة: 2000 ← 1900</text>
+        <rect class="box" x="10" y="38" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="56">مادة خام: 300 ← 290</text>
+        <rect class="box" x="10" y="70" width="380" height="26" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="88" style="fill:#0b5f59">الإجمالي في العرض: 2190</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#6c7480">السعر لكل سطر جوه الكومبو</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#0f766e">مش خصم على الفاتورة</text>
+        <text class="lbl-sm t-mid" x="200" y="176" style="fill:#6c7480">والمجموع بيتحسب لوحده</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>حدّد سعر كل سطر… والمجموع يجي لوحده.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">الكوتيشن</p>
+  <h2>اختار… وبعدها اشيل الجنيه</h2>
+  <p class="en"><bdi dir="ltr">quotation</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">لما تحط الكومبو في عرض سعر، أودو بتسألك تختار واحد من كل <bdi dir="ltr">Choice</bdi>  قبل ما تضيف السطر. نصيحة المدرب العملية: قبل ما تبيع، شيل سعر الجنيه الافتراضي من ملف منتج الكومبو، لأنه بيلخبط الحساب في العرض. وبعد الاختيار، الأسطر بتنزل بسعر الكومبو: 1900 و290.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="الكوتيشن">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="26" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="24" style="fill:#0b5f59">Combo ABC ← اختار شاشة 70</text>
+        <rect class="box" x="10" y="38" width="380" height="26" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="56" style="fill:#0b5f59">Combo XYZ ← اختار مادة</text>
+        <rect class="box" x="10" y="70" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="88">شيل سعر الجنيه من التمبلت الأول</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#6c7480">لازم تختار من كل مجموعة</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#0f766e">وإلا السطر مش هيتضاف</text>
+        <text class="lbl-sm t-mid" x="200" y="176" style="fill:#6c7480">والجنيه بيلخبط الحساب</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>اختار الأول… وسيب الجنيه بره.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">الخلاصة</p>
+  <h2>المخزن بيطلع المنتجات… مش الكومبو</h2>
+  <p class="en"><bdi dir="ltr">delivery & kit</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=pMGt0LZ9HwE" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الكومبو حاجة بيع بس. لما تعمل تسليم، أمين المخزن بيطلع الشاشة والمادة الحقيقية، مش «كومبو <bdi dir="ltr">ABC</bdi>». ولو حبيت تربط التصنيع، فيه بديل اسمه <bdi dir="ltr">Kit</bdi>  في قوايم المواد، لكن المدرب بيقول إنه بيفتح على العميل موديول التصنيع كله ووجع دماغ — والكومبو بيوصّل نفس الفكرة من غير ده.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="الخلاصة">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="24">الفاتورة: Combo ABC</text>
+        <rect class="box" x="10" y="38" width="380" height="26" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="56" style="fill:#0b5f59">التسليم: شاشة + مادة</text>
+        <rect class="box" x="10" y="70" width="380" height="26" rx="6"/><text class="lbl-sm t-rs" x="22" y="88">البديل: Kit في التصنيع</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="124" style="fill:#6c7480">البيع شكل… والمخزن قطع</text>
+        <text class="lbl-sm t-mid" x="200" y="150" style="fill:#0f766e">والكومبو أبسط من الـKit</text>
+        <text class="lbl-sm t-mid" x="200" y="176" style="fill:#6c7480">من غير ما تفتح التصنيع</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الكومبو للبيع… والقطع للمخزن.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>ستة أسئلة على الفيديو</h2>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="يختار منتج من كل مجموعة باختيارات متشابهة.">
+      <p class="q-text"><span class="q-num">1</span><span>الكومبو نوع منتج بيخلي العميل يعمل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">يدفع أكتر</button>
+        <button class="opt" type="button">يختار من مجموعة اختيارات</button>
+        <button class="opt" type="button">يستلم من المخزن بنفسه</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="مجموعة اختيارات زي ABC أو XYZ.">
+      <p class="q-text"><span class="q-num">2</span><span><bdi dir="ltr">Choice</bdi>  في الكومبو معناه إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">مجموعة اختيارات</button>
+        <button class="opt" type="button">خصم على الفاتورة</button>
+        <button class="opt" type="button">نوع مخزن</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="لكل منتج سعره في الكومبو، والمجموع بيتحسب.">
+      <p class="q-text"><span class="q-num">3</span><span>سعر السطر جوه الكومبو بيتحدد فين؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">في الفاتورة</button>
+        <button class="opt" type="button">في المخزن</button>
+        <button class="opt" type="button">لكل منتج جوه الكومبو</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="سعر الجنيه الافتراضي على ملف الكومبو.">
+      <p class="q-text"><span class="q-num">4</span><span>إيه اللي المدرب بيقول تشيله قبل البيع؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الباركود</button>
+        <button class="opt" type="button">سعر الجنيه من التمبلت</button>
+        <button class="opt" type="button">اسم المنتج</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="المنتجات الحقيقية: الشاشة والمادة.">
+      <p class="q-text"><span class="q-num">5</span><span>وقت التسليم المخزن بيطلع إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">المنتجات الحقيقية</button>
+        <button class="opt" type="button">الكومبو نفسه</button>
+        <button class="opt" type="button">مفيش حاجة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="Kit في قايمة المواد، والمدرب بيفضّل الكومبو.">
+      <p class="q-text"><span class="q-num">6</span><span>البديل للكومبو في التصنيع اسمه إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button"><bdi dir="ltr">Bundle</bdi></button>
+        <button class="opt" type="button"><bdi dir="ltr">Set</bdi></button>
+        <button class="opt" type="button"><bdi dir="ltr">Kit</bdi></button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 6، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [<bdi dir="ltr">Part 79</bdi>  | <bdi dir="ltr">SALES]</bdi>  منتجات الكومبو <bdi dir="ltr">Combo Products</bdi>  وعروض الباكدج (8:16) · كورس <bdi dir="ltr">Odoo Consultant V20</bdi>  لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=11" defer></script>
+</body>
+</html>
