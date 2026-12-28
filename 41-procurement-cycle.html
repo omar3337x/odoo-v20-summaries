@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odoo V20 · 41 · دورة الشراء كاملة · شرح مصوّر</title>
+<style>
+:root{
+  --ink:#14161a; --muted:#6c7480; --line:#e3e4e8; --soft:#f7f6f3; --card:#fff;
+  --teal:#0f766e; --teal-soft:#e6f2f0; --teal-line:#9dcfc8;
+  --indigo:#3b4cca; --indigo-soft:#eceefb;
+  --amber:#a85a06; --amber-soft:#fbf0e0; --amber-line:#e6cba0;
+  --red:#b3261e; --red-soft:#fbeae8;
+  --blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:#e9e7e2; color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.65;
+}
+.app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:9px 16px 7px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+.count{font-size:12.5px;color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums}
+.track{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar{height:100%;width:10%;background:var(--teal);border-radius:2px;transition:width .35s ease}
+main{flex:1;padding:16px 16px 132px}
+.slide{display:none}
+.slide.active{display:block}
+.kicker{font-size:12px;letter-spacing:.06em;color:var(--teal);font-weight:700;margin:0 0 2px}
+.kicker.n{color:var(--muted);font-weight:600;letter-spacing:0}
+h2{font-size:23px;line-height:1.4;margin:2px 0 2px;font-weight:800;letter-spacing:-.2px}
+.en{display:inline-block;direction:ltr;font-size:12.5px;color:var(--muted);letter-spacing:.05em;margin-bottom:8px}
+.lede{font-size:15.5px;margin:0 0 12px;color:#31363d}
+figure{margin:0 0 10px}
+svg{width:100%;height:auto;display:block;overflow:visible;max-width:540px;margin:0 auto}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+figure.frame{margin:14px 0 12px}
+figure.frame .shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;line-height:0}
+figure.frame img{display:block;width:100%;height:auto}
+figure.frame svg.ov{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;overflow:visible}
+figure.frame figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.disc{font-size:12.5px;line-height:1.7;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}
+.disc a{color:var(--teal);text-decoration:underline;font-weight:600}
+.take{display:flex;gap:8px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;margin:12px 0 0}
+.take b{font-weight:700}
+.dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:9px}
+.add{display:inline-block;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:6px;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-line);vertical-align:middle;margin-inline-start:5px;font-weight:700;letter-spacing:.02em}
+details.gloss{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+details.gloss summary{cursor:pointer;color:var(--teal);font-weight:600;font-size:14px;list-style:none}
+details.gloss summary::-webkit-details-marker{display:none}
+details.gloss summary::before{content:"＋ ";font-weight:700}
+details.gloss[open] summary::before{content:"− "}
+details.gloss dl{margin:8px 0 0}
+details.gloss dt{font-weight:700;margin-top:8px;direction:ltr;text-align:right}
+details.gloss dd{margin:1px 0 0;color:#3a4048}
+.replay{margin-top:10px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.replay:active{background:var(--soft)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:760px;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);z-index:30}
+.btn{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.slide .a{animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.75,.3,1);animation-fill-mode:both;animation-play-state:paused;transform-box:view-box}
+.slide.go .a{animation-play-state:running}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--len,60)}to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .slide .a{animation-duration:.001s!important;animation-delay:0s!important}
+}
+.box{fill:#fff;stroke:#c9ccd2;stroke-width:1.6}
+.box-soft{fill:var(--soft);stroke:#d5d7db;stroke-width:1.4}
+.chip{fill:#fff;stroke:var(--teal);stroke-width:1.6}
+.link{stroke:#c6c9cf;stroke-width:2;fill:none}
+.link-teal{stroke:var(--teal-line);stroke-width:2;fill:none}
+.link-dash{stroke:#c6c9cf;stroke-width:2;fill:none;stroke-dasharray:5 5}
+.t-mid{text-anchor:middle;dominant-baseline:middle}
+.t-end{text-anchor:end;dominant-baseline:middle}
+.t-rs{text-anchor:start;dominant-baseline:middle}
+.lbl{font-size:15px;font-weight:700;fill:var(--ink)}
+.lbl-sm{font-size:12px;fill:var(--muted)}
+.lbl-ar{font-size:13px;fill:var(--ink);font-weight:600}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;fill:var(--ink);direction:ltr}
+.mono-s{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;fill:var(--muted);direction:ltr}
+.tag{font-size:11.5px;font-weight:700;fill:var(--teal)}
+.quiz .q{border-top:1px solid var(--line);padding:16px 0 4px}
+.quiz .q:first-of-type{border-top:0;padding-top:4px}
+.q-text{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.q-num{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;margin-top:2px}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;font-size:14.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+.opt:active{background:var(--soft)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#0f766e;background:#e6f2f0;color:#0b5f59;font-weight:700}
+.opt.wrong{border-color:#b3261e;background:#fbeae8;color:#8f1d17}
+.why{font-size:13.5px;margin:9px 0 0;padding:9px 11px;border-radius:10px;background:var(--soft);color:#3a4048;line-height:1.6}
+.why.ok{background:#e6f2f0;color:#0b5f59}
+.why.no{background:#fbeae8;color:#8f1d17}
+.score{font-size:14px;color:#3a4048;margin:18px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);font-weight:700}
+.back{display:inline-block;font-size:13px;color:var(--teal);text-decoration:none;margin-top:10px}
+
+.homefab{position:fixed;bottom:78px;left:12px;z-index:60;background:#14161a;color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.homefab:active{opacity:.85}
+.seriesnav{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;flex-wrap:wrap}
+.seriesnav a{color:#0f766e;text-decoration:none;font-weight:700}
+.seriesnav a:hover{text-decoration:underline}
+.seriesnav .sn-sep{color:#c7ccd3}
+.seriesnav .sn-cur{color:#6c7480}
+</style>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Odoo V20 · 41 · دورة الشراء كاملة · شرح مصوّر">
+<meta property="og:description" content="دورة الشراء في أودو: RFQ وأمر الشراء، الاستلام والـValidate، فاتورة المورد والرقمنة، والمطابقة الثلاثية.">
+<meta property="og:url" content="https://omar3337x.github.io/odoo-v20-summaries/41-procurement-cycle.html">
+<meta property="og:image" content="https://omar3337x.github.io/odoo-v20-summaries/41-procurement-cycle.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://omar3337x.github.io/summaries/deck-extras.css?v=11">
+</head>
+<body>
+<a class="homefab" href="https://omar3337x.github.io/summaries/">⌂ الرئيسية</a>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <span class="brand"><bdi dir="ltr">Odoo Consultant V20</bdi>  · 41 · شرح مصوّر من كورس إبراهيم رمضان</span>
+      <span class="count" id="count">1 / 10</span>
+    </div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="seriesnav"><a href="40-storable-product.html">‹ فيديو 40</a><span class="sn-sep">·</span><span class="sn-cur">فيديو 41</span><span class="sn-sep">·</span><a href="index.html">فهرس الكورس ›</a></div>
+  </header>
+  
+<section class="slide" data-slide="1">
+  <p class="kicker n"><bdi dir="ltr">Odoo V20</bdi>  · 41 · 17:15</p>
+  <h2>دورة شراء كاملة… من الطلب لحد السداد</h2>
+  <p class="en"><bdi dir="ltr">procurement cycle</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=agCVvtGElik" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الفيديو بيمشي الدورة كاملة في مرة واحدة: طلب عرض سعر <bdi dir="ltr">(RFQ)</bdi>، يبقى أمر شراء، المخزن يستلم، المحاسبة تعمل فاتورة المورد، وبعدها السداد من الخزنة. والمدرب بيقولها من الأول: دي دورة مش شاشة — كل خطوة بتفتح اللي بعدها، ولو خطوة اتخطيت بالسرعة، اللي بعدها بيبقى غلط.</p>
+<figure class="frame">
+    <div class="shot">
+      <img src="41-procurement-cycle.jpg" alt="لقطة من الفيديو">
+      <svg class="ov" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="18" y="290" width="440" height="214" rx="16" fill="none" stroke="#e11d48" stroke-width="6" class="a" style="animation-name:fade;animation-delay:.3s"/>
+        <path d="M 700 664 L 484 530" stroke="#e11d48" stroke-width="6" fill="none" class="a" style="animation-name:fade;animation-delay:.45s"/>
+        <polygon points="478,534 506,518 502,548" fill="#e11d48" class="a" style="animation-name:fade;animation-delay:.45s"/>
+      </svg>
+    </div>
+    <figcaption>الفريم من الفيديو نفسه. <a href="https://www.youtube.com/watch?v=agCVvtGElik&amp;t=100" target="_blank" rel="noopener">شوف الجزء ده (1:40)</a></figcaption>
+  </figure>
+  <div class="take"><span class="dot"></span><span>دورة الشراء سلسلة — أضعف خطوة فيها بتوقف اللي بعدها.</span></div>
+</section>
+<section class="slide" data-slide="2">
+  <p class="kicker">البداية</p>
+  <h2><bdi dir="ltr">RFQ</bdi>  مش أمر شراء… ده طلب عرض سعر</h2>
+  <p class="en"><bdi dir="ltr">request for quotation</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=agCVvtGElik" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">الـ<bdi dir="ltr">RFQ</bdi>  هو أول حاجة بتتعمل في المشتريات: طلب عرض سعر من مورد، ومش ملزم لحد ما يتحول لأمر شراء. بتختار المورد، وتحط الأوردر ديد لاين (آخر يوم للرد) والـ<bdi dir="ltr">Expected Arrival (</bdi>اليوم اللي متوقع توصله فيه). المدرب بيقول لازم يكون فيه منطق: الديد لاين قبل الوصول، مش بعده.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 180" role="img" aria-label="RFQ">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="30" rx="7"/><text class="lbl-sm t-rs" x="22" y="26">المورد: LG · مصر</text>
+        <rect class="box" x="10" y="42" width="380" height="30" rx="7"/><text class="lbl-sm t-rs" x="22" y="62">Vendor Reference · مرجع داخلي</text>
+        <rect class="box" x="10" y="78" width="380" height="30" rx="7"/><text class="lbl-sm t-rs" x="22" y="98">Order Deadline · آخر يوم للرد</text>
+        <rect class="box" x="10" y="114" width="380" height="30" rx="7" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="134" style="fill:#0b5f59">Expected Arrival · يوم الوصول</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="166" style="fill:#6c7480">RFQ مش ملزم — أمر الشراء هو الملزم</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الديد لاين قبل الوصول — وإلا المشتريات بتبقى بتجري ورا المورد.</span></div>
+</section>
+<section class="slide" data-slide="3">
+  <p class="kicker">الحالات</p>
+  <h2>أمر الشراء بيتابع حاجتين: الاستلام والفاتورة</h2>
+  <p class="en"><bdi dir="ltr">receipt status</bdi>  · <bdi dir="ltr">billing status</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=agCVvtGElik" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">بعد ما الـ<bdi dir="ltr">RFQ</bdi>  يتحول لأمر شراء، الشاشة بتوريك حالتين منفصلين: حالة الاستلام (لسه ما استلمناش) وحالة الفاتورة (لسه ما فيهاش فاتورة). وتقدر تفلتر بالأتنين من الـ<bdi dir="ltr">Search.</bdi>  الفصل ده مهم لأن البضاعة ممكن توصل قبل الفاتورة بشهر، والعكس. والمدرب بيوريك إن المخزون لسه صفر والـ<bdi dir="ltr">Balance Sheet</bdi>  مفيهاش حساب <bdi dir="ltr">Inventory —</bdi>  لأن الاستلام لسه ما اتعملش.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 176" role="img" aria-label="حالات أمر الشراء">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="206" y="8" width="184" height="44" rx="8"/><text class="lbl-sm t-rs" x="218" y="28" style="font-weight:700">Receipt</text><text class="lbl-sm t-rs" x="218" y="46" style="fill:#6c7480">لسه ما استلمناش</text>
+        <rect class="box" x="10" y="8" width="184" height="44" rx="8"/><text class="lbl-sm t-rs" x="22" y="28" style="font-weight:700">Billing</text><text class="lbl-sm t-rs" x="22" y="46" style="fill:#6c7480">لسه ما فيهاش فاتورة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.35s">
+        <text class="lbl-sm t-mid" x="200" y="80" style="fill:#6c7480">حالتين منفصلين — وفلتر لكل واحدة</text>
+        <text class="lbl-sm t-mid" x="200" y="108" style="fill:#6c7480">المخزون لسه صفر</text>
+        <text class="lbl-sm t-mid" x="200" y="136" style="fill:#0f766e">مفيش حساب Inventory في الميزانية</text>
+        <text class="lbl-sm t-mid" x="200" y="162" style="fill:#b3261e">لأن الاستلام لسه ما اتعملش</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>البضاعة والفاتورة حاجتين مختلفتين — والنظام بيتابع كل واحدة لوحدها.</span></div>
+</section>
+<section class="slide" data-slide="4">
+  <p class="kicker">الاستلام</p>
+  <h2>أمين المخزن هو اللي بيحوّل الطلب لمخزون</h2>
+  <p class="en"><bdi dir="ltr">receipt validation</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=agCVvtGElik" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">المشتريات شغلها خلص عند أمر الشراء — وبعدها الدور على المخازن: يفتح الـ<bdi dir="ltr">Receipt</bdi>، يراجع الكميات المطلوبة، يدخل الكمية الفعلية اللي عدّها، ويعمل <bdi dir="ltr">Validate.</bdi>  والألوان في الـ<bdi dir="ltr">Overview</bdi>  بتقولك إنت فين من الميعاد: أخضر يعني الاستلام جاي في المستقبل، أورنج يعني مستحق النهاردة، أحمر يعني اتأخرت. ولحد ما تعمل <bdi dir="ltr">Validate</bdi>، المخزون بيفضل صفر.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="الاستلام">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="25">1 · افتح الـReceipt من أمر الشراء</text>
+        <rect class="box" x="10" y="40" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="59">2 · راجع الكمية المطلوبة</text>
+        <rect class="box" x="10" y="74" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="93">3 · اكتب الكمية الفعلية</text>
+        <rect class="box" x="10" y="108" width="380" height="28" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-rs" x="22" y="127" style="fill:#0b5f59">4 · Validate · وهنا المخزون بيزيد</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.4s">
+        <text class="lbl-sm t-mid" x="200" y="156" style="fill:#0f766e">أخضر: جاي · أورنج: النهاردة · أحمر: متأخر</text>
+        <text class="lbl-sm t-mid" x="200" y="180" style="fill:#6c7480">من غير Validate مفيش مخزون</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>الاستلام مش تسجيل ورقة — ده اللحظة اللي المخزون بيبقى موجود فيها.</span></div>
+</section>
+<section class="slide" data-slide="5">
+  <p class="kicker">الخلاصة</p>
+  <h2>الفاتورة: تاريخ + مرجع + مطابقة</h2>
+  <p class="en"><bdi dir="ltr">vendor bill</bdi>  · <bdi dir="ltr">three-way match</bdi></p>
+  <p class="disc">ملاحظات غير رسمية من فيديو الشرح، مش تابعة للمدرب ولا معتمدة منه. <a href="https://www.youtube.com/watch?v=agCVvtGElik" target="_blank" rel="noopener">الفيديو الأصلي</a> · <a href="https://www.youtube.com/playlist?list=PLOpP_QF5i1B8" target="_blank" rel="noopener">البلاي ليست</a></p>
+  <p class="lede">آخر خطوة هي فاتورة المورد. لازم تاريخ فاتورة، وإلا الـ<bdi dir="ltr">Confirm</bdi>  بيدي إيرور. وميزة الـ<bdi dir="ltr">Digitize Document</bdi>  بتاخد صورة الفاتورة وتسحب البيانات لوحدها. والـ<bdi dir="ltr">Bill Reference</bdi>  بيمنع تسجيل نفس الفاتورة مرتين. وفي الآخر المطابقة <bdi dir="ltr">(Bill Control / Three-Way Matching)</bdi>  بين أمر الشراء والاستلام والفاتورة — ودي اللي بتحمي الشركة من دفع حاجة ماوصلتش.</p>
+  <figure>
+<figure>
+    <svg viewBox="0 0 400 190" role="img" aria-label="الفاتورة والمطابقة">
+      <g class="a" style="animation-name:rise;animation-delay:.05s">
+        <rect class="box" x="10" y="6" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="25">Bill Date · إجباري</text>
+        <rect class="box" x="10" y="40" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="59">Bill Reference · يمنع التكرار</text>
+        <rect class="box" x="10" y="74" width="380" height="28" rx="6"/><text class="lbl-sm t-rs" x="22" y="93">Digitize Document · رقمنة الفاتورة</text>
+      </g>
+      <g class="a" style="animation-name:fade;animation-delay:.35s">
+        <rect class="box" x="10" y="110" width="380" height="30" rx="6" fill="#e6f2f0" stroke="#9dcfc8"/><text class="lbl-sm t-mid" x="200" y="130" style="fill:#0b5f59">PO + Receipt + Bill = Three-Way Match</text>
+        <text class="lbl-sm t-mid" x="200" y="164" style="fill:#6c7480">وبعدها السداد من الخزنة</text>
+        <text class="lbl-sm t-mid" x="200" y="186" style="fill:#0f766e">المطابقة بتحمي من الدفع المكرر</text>
+      </g>
+    </svg>
+  </figure>
+  </figure>
+  <div class="take"><span class="dot"></span><span>لو الفاتورة مااتطابقتش مع الاستلام وأمر الشراء، متدفعش.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+<section class="slide" data-slide="Q">
+  <p class="kicker">اختبر نفسك</p>
+  <h2>ستة أسئلة على الفيديو</h2>
+  <p class="en"><bdi dir="ltr">check yourself</bdi></p>
+  <div class="quiz" id="quiz">
+    <div class="q" data-answer="1" data-why="طلب عرض سعر — مبدئي ومش ملزم زي أمر الشراء.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>الـ<bdi dir="ltr">RFQ</bdi>  معناه إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">فاتورة مورد</button>
+        <button class="opt" type="button">طلب عرض سعر</button>
+        <button class="opt" type="button">إشعار استلام</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="المخازن: يفتح الـReceipt ويعمل Validate بالكمية الفعلية.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>مين اللي بيعمل الاستلام في الدورة؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">المشتريات</button>
+        <button class="opt" type="button">الحسابات</button>
+        <button class="opt" type="button">المخازن</button>
+      </div>
+    </div>
+    <div class="q" data-answer="0" data-why="الاستلام جاي في المستقبل، والأورنج مستحق النهاردة والأحمر متأخر.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>اللون الأخضر في الـ<bdi dir="ltr">Overview</bdi>  معناه إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">الاستلام جاي في المستقبل</button>
+        <button class="opt" type="button">اتأخر</button>
+        <button class="opt" type="button">اتلغى</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="لحظة Validate على الاستلام — قبلها المخزون صفر.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>إمتى المخزون بيزيد فعلاً؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">لحظة أمر الشراء</button>
+        <button class="opt" type="button">لحظة <bdi dir="ltr">Validate</bdi>  على الاستلام</button>
+        <button class="opt" type="button">لحظة الفاتورة</button>
+      </div>
+    </div>
+    <div class="q" data-answer="2" data-why="الـConfirm بيطلع إيرور — التاريخ إجباري.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span>لو فاتورة المورد من غير تاريخ، يحصل إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">تتحفظ عادي</button>
+        <button class="opt" type="button">تتحول <bdi dir="ltr">RFQ</bdi></button>
+        <button class="opt" type="button">إيرور عند التأكيد</button>
+      </div>
+    </div>
+    <div class="q" data-answer="1" data-why="بيمنع تسجيل نفس فاتورة المورد مرتين.">
+      <p class="q-text"><span class="q-num"><bdi dir="ltr">n</bdi></span><span><bdi dir="ltr">Bill Reference</bdi>  بيفيد في إيه؟</span></p>
+      <div class="opts">
+        <button class="opt" type="button">بيعرض اسم المورد</button>
+        <button class="opt" type="button">بيمنع تكرار الفاتورة</button>
+        <button class="opt" type="button">بيحسب الضريبة</button>
+      </div>
+    </div>
+    <p class="score" id="score" role="status">جاوبت 0 من 6، وصح 0.</p>
+    <button class="replay" type="button" id="reset">↻ جرّب من الأول</button>
+  </div>
+  <div class="take"><span class="dot"></span><span>المصدر: [<bdi dir="ltr">Part 40</bdi>  | <bdi dir="ltr">INV] Complete Procurement Cycle: From Purchase Order to Receipt to Vendor Bill (1</bdi>7:15) · كورس <bdi dir="ltr">Odoo Consultant V20</bdi>  لإبراهيم رمضان.</span></div>
+  <a class="back" href="https://omar3337x.github.io/summaries/">← كل الملخصات</a> <span style="color:#6c7480">·</span> <a class="back" href="index.html">فهرس الكورس</a>
+</section>
+</main>
+
+  <nav class="nav">
+    <button class="btn" id="prev" type="button">السابق</button>
+    <button class="btn primary" id="next" type="button">التالي</button>
+  </nav>
+</div>
+<script>
+(function(){
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var count = document.getElementById('count');
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var TOTAL = document.querySelectorAll('.q').length;
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){
+      s.classList.toggle('active', k === i);
+      s.classList.remove('go');
+    });
+    var s = slides[i];
+    void s.offsetWidth;
+    s.classList.add('go');
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    window.scrollTo(0, 0);
+    try { if (history.replaceState) history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+  }
+  function replay(){
+    var s = slides[i];
+    s.classList.remove('go');
+    void s.offsetWidth;
+    s.classList.add('go');
+  }
+  prev.addEventListener('click', function(){ show(i - 1); });
+  next.addEventListener('click', function(){ show(i + 1); });
+  [].slice.call(document.querySelectorAll('[data-replay]')).forEach(function(b){
+    b.addEventListener('click', replay);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' || e.key === 'PageDown') { show(i + 1); }
+    else if (e.key === 'ArrowRight' || e.key === 'PageUp') { show(i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'r' || e.key === 'R') { replay(); }
+  });
+  var sx = 0, sy = 0;
+  document.addEventListener('touchstart', function(e){
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, {passive: true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 55) { show(dx < 0 ? i + 1 : i - 1); }
+  }, {passive: true});
+
+  var answered = 0, correct = 0;
+  var score = document.getElementById('score');
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var ans = parseInt(q.getAttribute('data-answer'), 10);
+    var why = q.getAttribute('data-why');
+    var opts = [].slice.call(q.querySelectorAll('.opt'));
+    var done = false;
+    opts.forEach(function(btn, k){
+      btn.addEventListener('click', function(){
+        if (done) return;
+        done = true;
+        opts.forEach(function(o, j){
+          o.disabled = true;
+          if (j === ans) o.classList.add('right');
+          if (j === k && k !== ans) o.classList.add('wrong');
+        });
+        var note = document.createElement('p');
+        note.className = 'why ' + (k === ans ? 'ok' : 'no');
+        note.textContent = (k === ans ? 'صح. ' : 'مش صح. ') + why;
+        q.appendChild(note);
+        answered++;
+        if (k === ans) correct++;
+        score.textContent = 'جاوبت ' + answered + ' من ' + TOTAL + '، وصح ' + correct + '.';
+      });
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    answered = 0; correct = 0;
+    score.textContent = 'جاوبت 0 من ' + TOTAL + '، وصح 0.';
+    [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+      [].slice.call(q.querySelectorAll('.opt')).forEach(function(o){
+        o.disabled = false; o.classList.remove('right', 'wrong');
+      });
+      var w = q.querySelector('.why');
+      if (w) w.parentNode.removeChild(w);
+    });
+    replay();
+  });
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  show(isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+<script>window.SERIES_ID='odoo';</script>
+<script src="https://omar3337x.github.io/summaries/deck-extras.js?v=11" defer></script>
+</body>
+</html>
